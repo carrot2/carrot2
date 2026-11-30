@@ -59,10 +59,8 @@ const parserResultFrom = (documents, query = "") => {
 const parsers = {
   "text/xml": async (file, logger) => {
     const xml = await file.text();
-    const xmlParser = await import(
-      /* webpackChunkName: "xml-parser" */ "fast-xml-parser"
-    );
-    const xmlJson = xmlParser.parse(xml);
+    const { XMLParser } = await import("fast-xml-parser");
+    const xmlJson = new XMLParser().parse(xml);
 
     if (!xmlJson.searchresult) {
       logger.error("XML must be in Carrot2 format.");

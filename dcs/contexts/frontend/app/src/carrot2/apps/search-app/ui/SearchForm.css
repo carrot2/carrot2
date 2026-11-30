@@ -16,7 +16,7 @@
   border-bottom-right-radius: 3px;
 }
 
-.SearchForm input.bp3-input:focus {
+.SearchForm input.bp6-input:focus {
   z-index: 5;
   position: relative;
 }

@@ -62,7 +62,7 @@
   text-align: left;
 }
 
-.ResultsScreen .bp3-control-group .bp3-icon {
+.ResultsScreen .bp6-control-group .bp6-icon {
   margin-top: auto;
   margin-bottom: auto;
 }
@@ -90,13 +90,13 @@
   background: rgba(0, 0, 0, 0.12);
 }
 
-.bp3-dark ::-webkit-scrollbar-track {
+.bp6-dark ::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.03);
 }
-.bp3-dark ::-webkit-scrollbar-thumb {
+.bp6-dark ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.07);
 }
-.bp3-dark ::-webkit-scrollbar-thumb:hover {
+.bp6-dark ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 

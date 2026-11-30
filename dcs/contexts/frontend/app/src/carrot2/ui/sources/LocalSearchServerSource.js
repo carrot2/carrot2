@@ -1,16 +1,16 @@
-import { autoEffect } from "@risingstack/react-easy-state";
+import { action, autorun, runInAction } from "mobx";
 
 import { persistentStore } from "@carrotsearch/ui/store/persistent-store.js";
-import { createStateStore } from "@carrotsearch/ui/settings/ServiceUrlSetting.js";
-import { storeAccessors } from "@carrotsearch/ui/settings/Setting.js";
+import { createStateStore } from "@carrotsearch/ui/settings/ServiceUrlSetting.jsx";
+import { storeAccessors } from "@carrotsearch/ui/settings/Setting.jsx";
 
 import { workbenchSourceStore } from "../../apps/workbench/store/source-store.js";
 import {
   createFieldChoiceSetting,
   createSchemaExtractorStores,
   createSource
-} from "./CustomSchemaSource.js";
-import { createResultConfigStore } from "./CustomSchemaResult.js";
+} from "./CustomSchemaSource.jsx";
+import { createResultConfigStore } from "./CustomSchemaResult.jsx";
 
 export const createLocalSearch = ({
   id,
@@ -38,21 +38,27 @@ export const createLocalSearch = ({
   const serviceStateStore = createStateStore({
     isUrlValid: () => serviceStateStore.status === "ok",
     checkServiceUrl: async url => {
-      serviceStateStore.status = "loading";
-      serviceStateStore.message = "";
+      runInAction(() => {
+        serviceStateStore.status = "loading";
+        serviceStateStore.message = "";
+      });
       try {
         const collectionIds = await fetchCollections(url);
 
-        serviceConfigStore.serviceUrl = url;
-        serviceStateStore.status = "ok";
+        runInAction(() => {
+          serviceConfigStore.serviceUrl = url;
+          serviceStateStore.status = "ok";
 
-        serviceStateStore.collections = collectionIds;
-        if (collectionIds.indexOf(serviceConfigStore.collection) < 0) {
-          serviceConfigStore.collection = collectionIds[0];
-        }
+          serviceStateStore.collections = collectionIds;
+          if (collectionIds.indexOf(serviceConfigStore.collection) < 0) {
+            serviceConfigStore.collection = collectionIds[0];
+          }
+        });
       } catch (e) {
-        serviceStateStore.status = "error";
-        serviceStateStore.message = e instanceof Error ? e.toString() : e;
+        runInAction(() => {
+          serviceStateStore.status = "error";
+          serviceStateStore.message = e instanceof Error ? e.toString() : e;
+        });
       }
     },
     collections: []
@@ -62,12 +68,12 @@ export const createLocalSearch = ({
     serviceStateStore.isUrlValid() && !!serviceConfigStore.collection;
 
   // Check service URL when the page loads.
-  autoEffect(() => {
+  autorun(() => {
     if (workbenchSourceStore.source === id) {
       serviceStateStore.checkServiceUrl(serviceConfigStore.serviceUrl);
     }
   });
-  autoEffect(() => {
+  autorun(() => {
     if (workbenchSourceStore.source === id && isSearchPossible()) {
       schemaInfoStore.load(async () => {
         const result = await fetchResultsForSchemaInference();
@@ -97,7 +103,9 @@ export const createLocalSearch = ({
       options: () => serviceStateStore.collections.map(c => ({ value: c })),
       visible: () => serviceStateStore.isUrlValid(),
       get: () => serviceConfigStore.collection,
-      set: (sett, collection) => (serviceConfigStore.collection = collection)
+      set: action((sett, collection) => {
+        serviceConfigStore.collection = collection;
+      })
     },
 
     createFieldChoiceSetting(id, schemaInfoStore, {

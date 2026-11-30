@@ -26,7 +26,7 @@ export const triggerClusteringRequested = (sourceId, docCount) => {
 
 // Load customizations at startup from a known URL.
 import(
-  /* webpackIgnore: true */ new URL("customizer.js", window.location).toString()
+  /* @vite-ignore */ new URL("customizer.js", window.location).toString()
 ).then(module => {
   // Execute the customization layer.
   module.default({

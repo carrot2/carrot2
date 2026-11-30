@@ -1,4 +1,4 @@
-import { autoEffect, clearEffect } from "@risingstack/react-easy-state";
+import { autorun } from "mobx";
 import { useState, useEffect, useRef } from "react";
 
 const EMPTY_OBJECT = {};
@@ -98,11 +98,7 @@ export const useSelection = (
       }
     };
 
-    autoEffect(updateSelection);
-
-    return () => {
-      clearEffect(updateSelection);
-    };
+    return autorun(updateSelection);
   }, [clusterSelectionStore, documentSelectionStore, dataObject]);
 
   return [selection, setSelection];

@@ -1,5 +1,4 @@
 # dependencies
-.pnp.*
 .yarn/*
 !.yarn/patches
 !.yarn/plugins
@@ -7,8 +6,7 @@
 !.yarn/sdks
 !.yarn/versions
 
-/node_modules
-/.pnp
+node_modules/
 
 # testing
 /coverage
@@ -30,8 +28,6 @@ yarn-debug.log*
 
 # Ignore open source descriptors, they're generated.
 app/src/carrot2/service/algorithms/descriptors/org.carrot2*
-/app/node_modules/
-/app/.eslintcache
 
 # Customizations at development time
 /app/src/lingo3g/

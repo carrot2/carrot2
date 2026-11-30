@@ -111,7 +111,7 @@ a.Result:hover {
 .ResultList .ResultClusters > span:hover .ClusterInSummary:hover {
   opacity: 1;
 }
-.ResultList .ResultClusters:hover .ClusterInSummary:hover .bp3-icon {
+.ResultList .ResultClusters:hover .ClusterInSummary:hover .bp6-icon {
   color: var(--item-icon-color);
 }
 

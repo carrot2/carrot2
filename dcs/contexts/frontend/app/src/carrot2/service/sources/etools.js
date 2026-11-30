@@ -2,7 +2,7 @@ import { finishingPeriod } from "@carrotsearch/ui/lang/humanize.js";
 
 // TODO: add support for aborting running requests a'la fetch API.
 export function etools(query, params) {
-  const service = process.env.NODE_ENV === "production" ? live : cached;
+  const service = import.meta.env.PROD ? live : cached;
   return service(query, params).then(function (json) {
     return {
       query: json.request.query,
@@ -54,11 +54,7 @@ function cached() {
   return new Promise(function (resolve, reject) {
     window.setTimeout(function () {
       // reject({ status: 403, statusText: "IP banned" });
-      resolve(
-        import(
-          "./etools.result.json" /* webpackChunkName: "etools-result-json" */
-        )
-      );
+      resolve(import("./etools.result.json"));
     }, 300);
   });
 }

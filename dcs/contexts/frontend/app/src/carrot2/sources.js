@@ -1,8 +1,8 @@
-import { etoolsSourceDescriptor } from "./ui/sources/ETools.js";
-import { pubmedSourceDescriptor } from "./ui/sources/PubMed.js";
-import { localFileSourceDescriptor } from "./ui/sources/LocalFile.js";
-import { solrSourceDescriptor } from "./ui/sources/Solr.js";
-import { esSourceDescriptor } from "./ui/sources/Elasticsearch.js";
+import { etoolsSourceDescriptor } from "./ui/sources/ETools.jsx";
+import { pubmedSourceDescriptor } from "./ui/sources/PubMed.jsx";
+import { localFileSourceDescriptor } from "./ui/sources/LocalFile.jsx";
+import { solrSourceDescriptor } from "./ui/sources/Solr.jsx";
+import { esSourceDescriptor } from "./ui/sources/Elasticsearch.jsx";
 
 export const sources = {
   web: etoolsSourceDescriptor,

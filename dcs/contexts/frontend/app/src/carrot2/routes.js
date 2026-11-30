@@ -7,7 +7,7 @@ class RouteSpec {
 
   constructor(path) {
     this.path = path;
-    this.pathCompiled = compile(path);
+    this.pathCompiled = compile(path, { encode: encodeURIComponent });
     this.match = match(path);
   }
 
