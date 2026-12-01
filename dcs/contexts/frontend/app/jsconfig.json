@@ -1,6 +1,9 @@
 {
   "compilerOptions": {
     "baseUrl": "./src",
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "paths": {
       "@carrot2/app/*": ["./carrot2/*"],
       "@carrot2/config/*": ["./carrot2/config/*"]

@@ -6,11 +6,6 @@ dependencies {
   descriptors project(path: ":infra:docattrs", configuration: "descriptors")
 }
 
-node {
-  // eleventy-apidocs requires Node >= 20.11; the shared catalog version is older.
-  version = "24.11.0"
-}
-
 ext {
   descriptorsDir = file("src/descriptors")
 

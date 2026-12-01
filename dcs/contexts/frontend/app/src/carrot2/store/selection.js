@@ -1,95 +1,108 @@
-import { store, autoEffect } from "@risingstack/react-easy-state";
+import { action, autorun, observable, observableShallow, reaction } from "mobx";
 
 import { clusterStore } from "./services.js";
 
+// The sets below hold references to plain cluster and document objects,
+// we don't want MobX to convert them to observables, hence shallow sets.
 const itemSelectionStore = () => {
-  const itemSelectionStore = store({
-    selected: new Set(),
-    toggleSelection: function (item, keepSelection) {
-      const selected = itemSelectionStore.selected;
+  const itemSelectionStore = observable(
+    {
+      selected: new Set(),
+      toggleSelection: function (item, keepSelection) {
+        const selected = itemSelectionStore.selected;
 
-      if (!keepSelection) {
-        if (selected.size === 1 && selected.has(item)) {
-          // See the comment in the clear() method for why
-          // we don't use selected.clear() here.
-          selected.delete(item);
-          return;
+        if (!keepSelection) {
+          if (selected.size === 1 && selected.has(item)) {
+            // See the comment in the clear() method for why
+            // we don't use selected.clear() here.
+            selected.delete(item);
+            return;
+          }
+
+          itemSelectionStore.clear();
         }
 
-        itemSelectionStore.clear();
-      }
+        if (itemSelectionStore.isSelected(item)) {
+          selected.delete(item);
+        } else {
+          selected.add(item);
+        }
+      },
+      replaceSelection: function (items) {
+        const itemSet = new Set(items);
+        const selected = itemSelectionStore.selected;
 
-      if (itemSelectionStore.isSelected(item)) {
-        selected.delete(item);
-      } else {
-        selected.add(item);
-      }
-    },
-    replaceSelection: function (items) {
-      const itemSet = new Set(items);
-      const selected = itemSelectionStore.selected;
-
-      for (const c of Array.from(selected.values())) {
-        if (!itemSet.has(c)) {
+        for (const c of Array.from(selected.values())) {
+          if (!itemSet.has(c)) {
+            selected.delete(c);
+          }
+        }
+        items.forEach(i => {
+          selected.add(i);
+        });
+      },
+      isSelected: function (item) {
+        return itemSelectionStore.selected.has(item);
+      },
+      clear: function () {
+        // MobX tracks reads of individual set members, so only the
+        // components showing the items removed here will re-render.
+        const selected = itemSelectionStore.selected;
+        for (const c of Array.from(selected.values())) {
           selected.delete(c);
         }
       }
-      items.forEach(i => {
-        selected.add(i);
-      });
     },
-    isSelected: function (item) {
-      return itemSelectionStore.selected.has(item);
-    },
-    clear: function () {
-      // Normally, selected.clear() would be cleaner here, but
-      // react-easy-state is smart enough to track operations
-      // on individual set members and redraw only the affected
-      // components. Therefore, if we remove individual clusters,
-      // only the corresponding elements would re-render.
-      // If we cleared the whole set, all cluster components
-      // would have to re-render.
-      const selected = itemSelectionStore.selected;
-      for (const c of selected.values()) {
-        selected.delete(c);
-      }
+    {
+      selected: observableShallow,
+      toggleSelection: action,
+      replaceSelection: action,
+      clear: action
     }
-  });
+  );
   return itemSelectionStore;
 };
 
 export const clusterSelectionStore = itemSelectionStore();
 export const documentSelectionStore = itemSelectionStore();
 
-export const documentVisibilityStore = store({
-  allDocumentsVisible: true,
-  visibleDocumentIds: new Set(),
-  isVisible: function (document) {
-    return documentVisibilityStore.visibleDocumentIds.has(document.__id);
-  },
-  replaceVisible: function (newVisibleDocumentIdsSet) {
-    const visibleDocumentIds = documentVisibilityStore.visibleDocumentIds;
+export const documentVisibilityStore = observable(
+  {
+    allDocumentsVisible: true,
+    visibleDocumentIds: new Set(),
+    isVisible: function (document) {
+      return documentVisibilityStore.visibleDocumentIds.has(document.__id);
+    },
+    replaceVisible: function (newVisibleDocumentIdsSet) {
+      const visibleDocumentIds = documentVisibilityStore.visibleDocumentIds;
 
-    // A sequence of visibleDocumentIds.clear() and adding documents
-    // from the new cluster would do here. Instead, we avoid useless re-rendering
-    // when we remove and add documents to the set as appropriate.
-    // See the comment in the clear() method of clusterSelectionStore for justification.
-    for (const oldDocId of visibleDocumentIds) {
-      if (!newVisibleDocumentIdsSet.has(oldDocId)) {
-        visibleDocumentIds.delete(oldDocId);
+      // A sequence of visibleDocumentIds.clear() and adding documents
+      // from the new cluster would do here. Instead, we avoid useless re-rendering
+      // when we remove and add documents to the set as appropriate.
+      // See the comment in the clear() method of clusterSelectionStore for justification.
+      for (const oldDocId of Array.from(visibleDocumentIds)) {
+        if (!newVisibleDocumentIdsSet.has(oldDocId)) {
+          visibleDocumentIds.delete(oldDocId);
+        }
       }
-    }
 
-    for (const newDocId of newVisibleDocumentIdsSet) {
-      visibleDocumentIds.add(newDocId);
-    }
+      for (const newDocId of newVisibleDocumentIdsSet) {
+        visibleDocumentIds.add(newDocId);
+      }
 
-    //
-    documentVisibilityStore.allDocumentsVisible = visibleDocumentIds.size === 0;
+      //
+      documentVisibilityStore.allDocumentsVisible =
+        visibleDocumentIds.size === 0;
+    }
+  },
+  {
+    visibleDocumentIds: observableShallow,
+    replaceVisible: action
   }
-});
+);
 
-autoEffect(function () {
+// Recompute the set of visible documents when cluster or document selection changes.
+autorun(function () {
   const newVisibleDocuments = new Set();
   addDocumentsFromClusters(clusterSelectionStore.selected, newVisibleDocuments);
   for (let doc of documentSelectionStore.selected) {
@@ -109,10 +122,11 @@ autoEffect(function () {
   }
 });
 
-let previousClusters = undefined;
-autoEffect(function () {
-  if (clusterStore.clusters !== previousClusters) {
+// Clear cluster and document selection when a new set of clusters arrives.
+reaction(
+  () => clusterStore.clusters,
+  () => {
     clusterSelectionStore.clear();
-    previousClusters = clusterStore.clusters;
+    documentSelectionStore.clear();
   }
-});
+);

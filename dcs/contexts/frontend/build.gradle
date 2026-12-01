@@ -8,7 +8,11 @@ dependencies {
 
 ext {
   descriptorsDir = file("app/src/carrot2/service/algorithms/descriptors")
-  jsSources = fileTree('app/src') + fileTree('app/public')
+  jsSources = fileTree('app/src') + fileTree('app/public') + fileTree('ui') {
+    exclude 'node_modules/**'
+  } + fileTree('theme') {
+    exclude 'node_modules/**'
+  } + files('app/index.html', 'app/vite.config.js', 'app/package.json', 'app/.env')
   jsBuildDir.set(file("app/build"))
 }
 
@@ -24,8 +28,29 @@ task descriptors(type: Sync) {
 
 yarnBuild.dependsOn descriptors
 
+task yarnTest(type: com.github.gradle.node.yarn.task.YarnTask) {
+  group = 'verification'
+  description = 'Runs frontend unit tests'
+  dependsOn yarnInstall, descriptors
+
+  inputs.files { jsSources }
+  inputs.file('yarn.lock')
+
+  File testOutput = file("${buildDir}/yarnTest/yarnTest.txt")
+  outputs.file(testOutput)
+
+  args = ['test']
+
+  doLast {
+    testOutput.setText("Dummy output for incremental mode.", "UTF-8")
+  }
+}
+
+check.dependsOn yarnTest
+
 cleanNodeDirs {
   doLast {
+    delete "node_modules"
     delete "app/node_modules"
   }
 }

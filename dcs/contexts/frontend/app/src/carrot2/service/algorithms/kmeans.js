@@ -1,7 +1,8 @@
 import descriptor from "./descriptors/org.carrot2.clustering.kmeans.BisectingKMeansClusteringAlgorithm.json";
+import { action } from "mobx";
 
 import { persistentStore } from "@carrotsearch/ui/store/persistent-store.js";
-import { storeAccessors } from "@carrotsearch/ui/settings/Setting.js";
+import { storeAccessors } from "@carrotsearch/ui/settings/Setting.jsx";
 
 import {
   advanced,
@@ -9,7 +10,7 @@ import {
   getDescriptorsById,
   settingFromDescriptor,
   settingFromDescriptorRecursive
-} from "./attributes.js";
+} from "./attributes.jsx";
 import { createLanguageSetting } from "./language.js";
 
 const descriptorsById = getDescriptorsById(descriptor);
@@ -97,7 +98,9 @@ const settings = [
       }
     ],
     get: getter,
-    set: (setting, val) => (parameterStore[setting.id] = val)
+    set: action((setting, val) => {
+      parameterStore[setting.id] = val;
+    })
   }
 ];
 

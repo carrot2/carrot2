@@ -34,7 +34,7 @@ configure(projectList) {
   }
 
   // Change the default build directory for gradle so that
-  // it doesn't conflict with npm builds (webpack uses 'build' by default).
+  // it doesn't conflict with npm builds (which use 'build' for their output).
   buildDir = file("build-gradle")
 
   // Configure node and yarn versions.

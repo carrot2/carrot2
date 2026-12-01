@@ -2,7 +2,7 @@
 # @keep
 carrot2 = "4.8.7-SNAPSHOT"
 # @keep
-node = "18.18.2"
+node = "24.11.0"
 # @keep
 yarn = "1.22.19"
 carrotsearch-progresso = "2.0.1"

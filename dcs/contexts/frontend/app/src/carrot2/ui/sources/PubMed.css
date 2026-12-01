@@ -1,7 +1,7 @@
-.PubMedSourceConfig .bp3-label {
+.PubMedSourceConfig .bp6-label {
   min-width: 5em;
 }
 
-.PubMedSourceConfig .bp3-numeric-input input {
+.PubMedSourceConfig .bp6-numeric-input input {
   width: 6em;
 }

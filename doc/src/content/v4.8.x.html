@@ -11,12 +11,33 @@
     <!-- <time datetime=""></time> -->
 
     <p>
-      Dependency updates: Jetty 12.1.13, Jackson 2.22.3, HPPC 0.12.0,
-      Commons Compress 1.28.0, SLF4J 2.0.20, Mockito 5.24.0 and others.
-      Build infrastructure upgraded to Gradle 9.8.0.
+      Dependency updates: Jetty 12.1.15, Jackson 2.23.0, HPPC 0.13.0,
+      Commons Compress 1.28.0, SLF4J 2.0.20 and others.
     </p>
 
     <dl>
+      <dt>DCS frontend modernized</dt>
+      <dd>
+        <p>
+          The search and clustering workbench application bundled with the DCS
+          has been moved to current versions of the libraries it is built on.
+          The application looks and works as before.
+        </p>
+
+        <p>
+          The search panel and the clustering workbench now share the query,
+          the data source and the active cluster view, so switching between
+          the two shows the same search and the same results.
+        </p>
+
+        <p>
+          Several bugs have been fixed: numeric parameter editors could
+          produce invalid values, a single result selected in a visualization
+          could stay selected with no way to clear it, and XML files could
+          not be imported in the workbench.
+        </p>
+      </dd>
+
       <dt>Documentation refresh</dt>
       <dd>
         <p>

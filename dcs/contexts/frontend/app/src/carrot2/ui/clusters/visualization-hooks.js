@@ -1,4 +1,4 @@
-import { autoEffect, clearEffect } from "@risingstack/react-easy-state";
+import { autorun } from "mobx";
 import { useState, useEffect, useRef } from "react";
 
 const EMPTY_OBJECT = {};
@@ -70,6 +70,21 @@ export const useDataObject = (clusters, documents, visible, includeResults) => {
   return [dataObject];
 };
 
+/**
+ * Clears the selection of individual results when the visualization
+ * stops showing them.
+ */
+export const useDocumentSelectionReset = (
+  documentSelectionStore,
+  includeResults
+) => {
+  useEffect(() => {
+    if (!includeResults) {
+      documentSelectionStore.clear();
+    }
+  }, [documentSelectionStore, includeResults]);
+};
+
 export const useSelection = (
   clusterSelectionStore,
   documentSelectionStore,
@@ -98,11 +113,7 @@ export const useSelection = (
       }
     };
 
-    autoEffect(updateSelection);
-
-    return () => {
-      clearEffect(updateSelection);
-    };
+    return autorun(updateSelection);
   }, [clusterSelectionStore, documentSelectionStore, dataObject]);
 
   return [selection, setSelection];

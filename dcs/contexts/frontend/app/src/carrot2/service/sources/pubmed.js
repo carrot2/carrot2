@@ -36,7 +36,7 @@ function XPathProcessor(xmlString) {
 
 // TODO: add support for aborting running requests a'la fetch API.
 export function pubmed(query, params) {
-  const isProduction = process.env.NODE_ENV === "production";
+  const isProduction = import.meta.env.PROD;
   const serviceESearch = isProduction ? liveESearch : cachedESearch;
   const serviceEFetch = isProduction ? liveEFetch : cachedEFetch;
 
@@ -117,11 +117,7 @@ function cachedESearch() {
   return new Promise((resolve, reject) => {
     window.setTimeout(() => {
       // reject({ code: 404, message: "Server error." });
-      resolve(
-        import(
-          "./pubmed.esearch.result.json" /* webpackChunkName: "pubmed-esearch-result-json" */
-        )
-      );
+      resolve(import("./pubmed.esearch.result.json"));
     }, 300);
   });
 }
@@ -166,9 +162,7 @@ function cachedEFetch(ids) {
   return new Promise(resolve => {
     window.setTimeout(() => {
       resolve(
-        import(
-          "./pubmed.efetch.result.xml.js" /* webpackChunkName: "pubmed-efetch-result-xml" */
-        ).then(response => response.xml)
+        import("./pubmed.efetch.result.xml.js").then(response => response.xml)
       );
     }, 300);
   });

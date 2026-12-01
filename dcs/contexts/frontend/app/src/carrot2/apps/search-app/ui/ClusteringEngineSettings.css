@@ -7,7 +7,7 @@
   color: var(--text-color-light);
 }
 
-.ClusteringEngineSettings .bp3-tag {
+.ClusteringEngineSettings .bp6-tag {
   font-size: 65%;
   padding: 0.25em 0.5em;
   min-height: auto;
@@ -17,7 +17,7 @@
   opacity: 0.75;
 }
 
-.ClusteringEngineSettings .bp3-tag svg {
+.ClusteringEngineSettings .bp6-tag svg {
   width: 10px;
   height: 10px;
 }

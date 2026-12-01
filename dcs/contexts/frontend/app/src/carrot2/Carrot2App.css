@@ -1,4 +1,4 @@
-@import "~typeface-cabin-condensed";
+@import "typeface-cabin-condensed/index.css";
 
 .WorkbenchLinkPopover {
   padding-left: 1em;
