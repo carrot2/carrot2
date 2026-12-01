@@ -404,7 +404,8 @@ await step("workbench settings", async () => {
   const settingCount = () =>
     page.locator(".AppSideMain .Setting:visible").count();
 
-  // Switch the algorithm back and forth.
+  // Switch the algorithm back and forth, if there is more than one. Builds
+  // with a different set of algorithms, such as Lingo3G, may have just one.
   const algorithm = await selects.nth(1).inputValue();
   const other = await selects
     .nth(1)
@@ -413,10 +414,14 @@ await step("workbench settings", async () => {
       (opts, current) => opts.map(o => o.value).find(v => v !== current),
       algorithm
     );
-  await selects.nth(1).selectOption(other);
-  await page.waitForTimeout(500);
-  await selects.nth(1).selectOption(algorithm);
-  await page.waitForTimeout(500);
+  if (other !== undefined) {
+    await selects.nth(1).selectOption(other);
+    await page.waitForTimeout(500);
+    await selects.nth(1).selectOption(algorithm);
+    await page.waitForTimeout(500);
+  } else {
+    console.log(`      single algorithm: ${algorithm}`);
+  }
 
   // Advanced settings add more settings.
   const basic = await settingCount();
