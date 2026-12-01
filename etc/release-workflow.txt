@@ -34,13 +34,6 @@ the release with).
 
 https://github.com/carrot2/carrot2/actions/workflows/publish-release.yml
 
-* Redeploy public DCS demo frontend. Go to the build plan, locate build for 
-this version, create a new deployment and promote to production server.
-
-https://github.com/carrotsearch/infra/actions/workflows/publish-carrot2-dcs-demo.yml
-
-NOTE: the staging environment requires the vps node to be (manually) started at ramnode.
-
 * Publish to sonatype staging repo.
 
 ./gradlew publishSonatype --max-workers=1
