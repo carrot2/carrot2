@@ -65,7 +65,7 @@ Print the state table, then ask one `AskUserQuestion` covering: VERSION, BRANCH,
 4. Publishing token. Run the read-only check (no gate needed, it changes nothing):
    ```
    $RUN carrot2/carrot2 check-release-secrets.yml BRANCH '{}' --watch; echo "exit=$?"
-   gh run view <run_id> -R carrot2/carrot2 --log | grep -E 'token_(ok|expires)|##\[(error|warning)\]'
+   gh run view <run_id> -R carrot2/carrot2 --log | grep -E 'Z (token_|##\[(error|warning)\])'
    ```
    It must end with `token_ok=true`. On failure stop before anything is tagged: the
    maintainer has to replace the `GH_ACCESS_TOKEN_CARROT2_GITHUB_IO` secret (a token with
