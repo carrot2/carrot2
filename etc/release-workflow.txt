@@ -35,10 +35,9 @@ the release with).
 
 https://github.com/carrot2/carrot2/actions/workflows/publish-release.yml
 
-* Publish to sonatype staging repo.
+* Publish to Maven Central (uploads a bundle to Central Portal, waits for validation).
 
-./gradlew publishSonatype --max-workers=1
-./gradlew promoteToMavenCentral
+./gradlew publishToMavenCentral
 
 * Go to maven central publisher, verify the release is published (~10 mins).
 
