@@ -1,6 +1,6 @@
 [versions]
 # @keep
-carrot2 = "4.8.7"
+carrot2 = "4.8.8-SNAPSHOT"
 # @keep
 node = "24.11.0"
 # @keep
