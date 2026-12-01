@@ -96,7 +96,7 @@ configure(subprojects.findAll { it.path in rootProject.published }) {
     signing {
       required = {
         !rootProject.version.toString().endsWith('-SNAPSHOT') &&
-            gradle.taskGraph.hasTask(':uploadMavenCentralBundle')
+        gradle.taskGraph.hasTask(':uploadMavenCentralBundle')
       }
     }
   }
