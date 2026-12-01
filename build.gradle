@@ -46,6 +46,8 @@ apply from: file("gradle/validation/spotless.gradle")
 
 apply from: file("gradle/testing/defaults-tests.gradle")
 
+// Configured in gradle/maven/defaults-maven.gradle
+apply plugin: com.carrotsearch.gradle.buildinfra.publishing.mavencentral.MavenCentralPublishingPlugin
 apply from: file('gradle/maven/defaults-maven.gradle')
 
 subprojects {

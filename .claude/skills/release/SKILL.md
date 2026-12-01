@@ -28,9 +28,9 @@ list of the same steps; if the two disagree, say so and ask.
    stop and ask.
 5. **Long waits run in the background** (`./gradlew ... check`, `run-workflow.sh --watch`).
    Never block on `sleep`.
-6. **Maven Central is the maintainer's step.** Never run `publishSonatype` or
-   `promoteToMavenCentral`: they need private credentials and cannot be undone. Print the
-   commands and wait.
+6. **Maven Central is the maintainer's step.** Never run `publishToMavenCentral` (or
+   `uploadMavenCentralBundle`): it needs private credentials and cannot be undone. Print
+   the command and wait.
 7. Working files (downloaded zips, logs, screenshots) go in the session scratchpad.
 8. Commit only the files a step is meant to touch (`git commit -- <paths>`). No force-push,
    no amending pushed commits, no `Co-Authored-By` / Claude attribution trailer.
@@ -147,18 +147,18 @@ Run the smoke test against the unpacked distribution (same as Phase 3, step 3).
 ## Phase 7: Maven Central (maintainer)
 
 1. `maven_central=200` means done.
-2. The checkout must be clean and at the tagged commit: `publishSonatype` fails on any
-   modified or untracked file (`isGitClean`). If something is pending, ask whether to stash
-   it (`git stash push --include-untracked`) and restore it afterwards.
+2. The checkout must be clean and at the tagged commit: the upload fails on any modified or
+   untracked file (`checkCleanCheckout`). If something is pending, ask whether to stash it
+   (`git stash push --include-untracked`) and restore it afterwards.
 3. Print, do not run:
    ```
-   ./gradlew publishSonatype --max-workers=1
-   ./gradlew promoteToMavenCentral
+   ./gradlew publishToMavenCentral
    ```
    and the verification page https://central.sonatype.com/publishing/deployments.
-   Expected output: `publishMavenPublicationToSonatypeRepository` for the seven published
-   modules (`published` in `gradle/maven/defaults-maven.gradle`), then
-   "Successfully promoted repository ...".
+   It signs the seven published modules (`published` in `gradle/maven/defaults-maven.gradle`),
+   uploads one bundle to Central Portal and waits for validation. To inspect the bundle
+   without uploading, `./gradlew prepareMavenCentralBundle` writes it to `build/maven-bundle`
+   (this one is safe to run).
 4. Wait for the user to confirm, then re-probe `maven_central` (propagation takes 10-30
    minutes; a 404 right after promotion is normal).
 
