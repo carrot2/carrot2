@@ -6,7 +6,7 @@
   "dependencies": {
     "@blueprintjs/core": "6.23.3",
     "@carrotsearch/circles": "3.1.1",
-    "@carrotsearch/foamtree": "3.6.2",
+    "@carrotsearch/foamtree": "3.7.0",
     "@carrotsearch/ui": "0.1.0",
     "classnames": "2.5.1",
     "fast-stats": "0.0.7",

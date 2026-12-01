@@ -73,10 +73,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carrotsearch/foamtree@npm:3.6.2":
-  version: 3.6.2
-  resolution: "@carrotsearch/foamtree@npm:3.6.2"
-  checksum: 10/16aed610fb6b9b6a84127d2d3ee249ab844ca715fe70984311c1cf25a091663e3e21b31fdaef3937a0dfbe0f2c9c33b95d722f9a0dccf96603fc79d5e8b5f5d7
+"@carrotsearch/foamtree@npm:3.7.0":
+  version: 3.7.0
+  resolution: "@carrotsearch/foamtree@npm:3.7.0"
+  checksum: 10/19429d48771a598f98bf341461ceb7f9e2a6676537a6ac2a06e1759db123d194cfe3e83a90cfcaf1f9cab839ee2409e39b8d34c3eebdfc06d1b8ccafd61b14b5
   languageName: node
   linkType: hard
 
@@ -95,7 +95,7 @@ __metadata:
   dependencies:
     "@blueprintjs/core": "npm:6.23.3"
     "@carrotsearch/circles": "npm:3.1.1"
-    "@carrotsearch/foamtree": "npm:3.6.2"
+    "@carrotsearch/foamtree": "npm:3.7.0"
     "@carrotsearch/theme": "npm:0.1.0"
     classnames: "npm:2.5.1"
     clipboard-copy: "npm:4.0.1"
@@ -443,7 +443,7 @@ __metadata:
   dependencies:
     "@blueprintjs/core": "npm:6.23.3"
     "@carrotsearch/circles": "npm:3.1.1"
-    "@carrotsearch/foamtree": "npm:3.6.2"
+    "@carrotsearch/foamtree": "npm:3.7.0"
     "@carrotsearch/ui": "npm:0.1.0"
     "@vitejs/plugin-react": "npm:6.3.0"
     classnames: "npm:2.5.1"
