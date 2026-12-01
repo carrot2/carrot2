@@ -131,6 +131,15 @@ const settle = async () => {
   await page.waitForFunction(`(${loading})() === 0`);
 };
 
+// The workbench shares the active cluster view with the search app, so it
+// may open with a visualization. Switches the workbench to the cluster list.
+const goToWorkbenchClusterList = async () => {
+  await go("/workbench");
+  const listTab = page.locator(".WorkbenchApp div[data-tab-id='folders']");
+  await listTab.first().waitFor();
+  await listTab.first().click();
+};
+
 const waitForCount = async (selector, min) => {
   await page.waitForFunction(
     ([s, m]) => document.querySelectorAll(s).length >= m,
@@ -272,7 +281,7 @@ await step("about page", async () => {
 });
 
 await step("workbench clustering", async () => {
-  await go("/workbench");
+  await goToWorkbenchClusterList();
   const queryInput = page.locator(".AppSideMain input[type=text]").first();
   await queryInput.waitFor();
   await queryInput.fill(query);
@@ -308,6 +317,43 @@ await step("pubmed search", async () => {
     `Unexpected location: ${page.url()}`
   );
   await waitForCount(".ClusterList .TopCluster", 3);
+});
+
+await step("search state shared with workbench", async () => {
+  const pubmedQuery = "immunization";
+  const appLink = app => page.locator(`a[href='#/${app}']`).first();
+
+  // The workbench takes over the source and query of the search app.
+  await appLink("workbench").click();
+  const selects = page.locator(".WorkbenchSourceAlgorithm select");
+  await selects.first().waitFor();
+  const source = await selects.first().inputValue();
+  assert(source === "pubmed", `Unexpected workbench source: ${source}`);
+  const queryInput = page.locator(".AppSideMain input[type=text]:visible");
+  const workbenchQuery = await queryInput.first().inputValue();
+  assert(
+    workbenchQuery === pubmedQuery,
+    `Unexpected workbench query: ${workbenchQuery}`
+  );
+  await waitForCount("a.Result", 10);
+
+  // The search app continues with the search made in the workbench.
+  await selects.first().selectOption("web");
+  await queryInput.first().fill(query);
+  await page.getByRole("button", { name: "Cluster", exact: true }).click();
+  await settle();
+  await appLink("search").click();
+  await page.waitForFunction(
+    q =>
+      decodeURIComponent(window.location.hash).startsWith(`#/search/web/${q}/`),
+    query
+  );
+  const searchQuery = await page
+    .locator(".SearchForm input")
+    .first()
+    .inputValue();
+  assert(searchQuery === query, `Unexpected search app query: ${searchQuery}`);
+  await waitForCount("a.Result", 20);
 });
 
 await step("result list settings", async () => {
@@ -352,7 +398,7 @@ await step("cluster list next to treemap", async () => {
 });
 
 await step("workbench settings", async () => {
-  await go("/workbench");
+  await goToWorkbenchClusterList();
   const selects = page.locator(".WorkbenchSourceAlgorithm select");
   await selects.nth(1).waitFor();
   const settingCount = () =>
@@ -438,7 +484,7 @@ await step("workbench settings", async () => {
 });
 
 await step("workbench local file", async () => {
-  await go("/workbench");
+  await goToWorkbenchClusterList();
   const selects = page.locator(".WorkbenchSourceAlgorithm select");
   await selects.first().waitFor();
   const original = await selects.first().inputValue();

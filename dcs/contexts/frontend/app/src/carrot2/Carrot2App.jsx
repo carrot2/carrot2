@@ -15,6 +15,7 @@ import { SearchApp } from "./apps/search-app/ui/SearchApp.jsx";
 import { WorkbenchApp } from "./apps/workbench/ui/WorkbenchApp.jsx";
 import { AboutApp } from "./apps/about/AboutApp.jsx";
 import { branding } from "@carrot2/config/branding.jsx";
+import { LocationTracker } from "./store/search-state.js";
 
 export const Carrot2App = () => {
   const className = location => {
@@ -65,6 +66,7 @@ export const Carrot2App = () => {
         {branding.createAppInfoNavLink()}
       </>
 
+      <LocationTracker />
       <Routes>
         <Route path={routes.searchStart.path} element={<Backdrop />} />
         <Route path={routes.about.path} element={<Backdrop />} />

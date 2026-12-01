@@ -201,7 +201,8 @@ export const searchResultStore = observable(
         searchResult = assignDocumentIds(
           await source.source(query),
           sourceId,
-          source
+          source,
+          query
         );
       } catch (e) {
         const errorElement = await source.createError(e);
@@ -211,6 +212,8 @@ export const searchResultStore = observable(
         error = true;
         searchResult = {
           query: query,
+          requestedQuery: query,
+          sourceId: sourceId,
           matches: 0,
           documents: EMPTY_ARRAY
         };
@@ -233,11 +236,13 @@ export const searchResultStore = observable(
   }
 );
 
-function assignDocumentIds(result, sourceId, source) {
+function assignDocumentIds(result, sourceId, source, requestedQuery) {
   return {
     ...result,
     sourceId: sourceId,
     source: source,
+    // The query as the user typed it: sources may return a modified one.
+    requestedQuery: requestedQuery,
     documents: (result.documents || []).map((doc, index) => ({
       ...doc,
       __id: index,

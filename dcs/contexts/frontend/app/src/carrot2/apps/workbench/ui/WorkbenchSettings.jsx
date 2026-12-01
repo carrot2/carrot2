@@ -26,6 +26,7 @@ import {
 } from "../../../store/services.js";
 
 import { queryStore } from "../store/query-store.js";
+import { parametersStateStore } from "../store/parameters-state-store.js";
 import { ExportParameters } from "./ExportParameters.jsx";
 import { displayNoneIf } from "@carrotsearch/ui/Optional.jsx";
 
@@ -69,10 +70,7 @@ const { isAllFolded, foldAll, expandAll } = addGroupFolding(
 // We'll track which parameters have been modified since the last clustering
 // and not request documents from the source if only clustering parameters
 // have changed.
-export const parametersStateStore = observable({
-  sourceDirty: false,
-  algorithmDirty: false
-});
+export { parametersStateStore };
 
 const collectSettings = components => {
   Object.keys(components).forEach(s => {

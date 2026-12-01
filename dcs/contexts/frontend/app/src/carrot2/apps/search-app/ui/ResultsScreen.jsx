@@ -16,6 +16,11 @@ import { branding } from "@carrot2/config/branding.jsx";
 import { sources } from "../../../sources.js";
 
 import { SearchForm } from "./SearchForm.jsx";
+import {
+  markSharedSearchApplied,
+  setSharedClusterView,
+  setSharedSearch
+} from "../../../store/search-state.js";
 
 const decodeQueryParam = p => {
   return decodeURIComponent(p.replace(/\+/g, " "));
@@ -31,14 +36,35 @@ export const ResultsScreen = () => {
   const source = decodeQueryParam(params.source || "");
   const query = decodeQueryParam(params.query || "");
 
-  const runSearch = useCallback(() => {
-    searchResultStore.load(source, sources[source], query);
-    document.title =
-      query + (query.length > 0 ? " - " : "") + branding.pageTitle;
-  }, [source, query]);
+  const runSearch = useCallback(
+    (force = true) => {
+      document.title =
+        query + (query.length > 0 ? " - " : "") + branding.pageTitle;
+
+      // The source and query are shared with the workbench.
+      setSharedSearch(source, query);
+
+      // The results are shared, too. If they are already there, for example
+      // when coming back from the workbench, don't fetch them again.
+      const current = searchResultStore.searchResult;
+      if (
+        !force &&
+        !searchResultStore.initial &&
+        !searchResultStore.error &&
+        current.sourceId === source &&
+        current.requestedQuery === query
+      ) {
+        return;
+      }
+
+      searchResultStore.load(source, sources[source], query);
+      markSharedSearchApplied();
+    },
+    [source, query]
+  );
 
   useEffect(() => {
-    runSearch();
+    runSearch(false);
   }, [source, query, runSearch]);
 
   const onQueryChange = newQuery => {
@@ -59,6 +85,12 @@ export const ResultsScreen = () => {
     }
     return view;
   };
+
+  // The active cluster view is shared with the workbench.
+  const view = getView();
+  useEffect(() => {
+    setSharedClusterView(view);
+  }, [view]);
 
   const onSourceChange = newSource => {
     pushNewUrl({
