@@ -8,13 +8,14 @@ Release steps
 
 https://github.com/carrot2/carrot2/issues
 
-* Bump version number to a non-snapshot version ([versions] -> carrot2)
+* Bump version number to a non-snapshot version ([versions] -> carrot2),
+  set the release date in the changelog (doc/src/content/vX.Y.x.html).
 
 vi gradle/libs.versions.toml
 
 commit changes.
 
-git commit -am "Bumping version."
+git commit -am "Bump version to X.Y.Z."
 git push
 
 * Build and check the entire distribution. Or wait for the GH action(s) to pass
@@ -44,6 +45,8 @@ https://github.com/carrot2/carrot2/actions/workflows/publish-release.yml
 https://central.sonatype.com/publishing/deployments
 
 * Bump version number strings to the subsequent version, commit.
+
+* Close the milestone.
 
 * Circulate release news
 
