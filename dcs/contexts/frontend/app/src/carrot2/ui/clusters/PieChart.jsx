@@ -9,7 +9,11 @@ import {
   clusterSelectionStore,
   documentSelectionStore
 } from "../../store/selection.js";
-import { useDataObject, useSelection } from "./visualization-hooks.js";
+import {
+  useDataObject,
+  useDocumentSelectionReset,
+  useSelection
+} from "./visualization-hooks.js";
 
 const darkThemeOptions = {
   groupOutlineColor: "rgba(255, 255, 255, 0.1)",
@@ -76,6 +80,7 @@ export const PieChart = ({ visible, configStore, implRef }) => {
     visible,
     configStore.includeResults
   );
+  useDocumentSelectionReset(documentSelectionStore, configStore.includeResults);
   const [selection] = useSelection(
     clusterSelectionStore,
     documentSelectionStore,

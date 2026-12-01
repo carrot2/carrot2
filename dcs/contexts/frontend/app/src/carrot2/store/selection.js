@@ -122,10 +122,11 @@ autorun(function () {
   }
 });
 
-// Clear cluster selection when a new set of clusters arrives.
+// Clear cluster and document selection when a new set of clusters arrives.
 reaction(
   () => clusterStore.clusters,
   () => {
     clusterSelectionStore.clear();
+    documentSelectionStore.clear();
   }
 );

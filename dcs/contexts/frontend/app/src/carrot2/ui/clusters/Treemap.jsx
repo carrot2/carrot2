@@ -8,7 +8,11 @@ import {
   clusterSelectionStore,
   documentSelectionStore
 } from "../../store/selection.js";
-import { useDataObject, useSelection } from "./visualization-hooks.js";
+import {
+  useDataObject,
+  useDocumentSelectionReset,
+  useSelection
+} from "./visualization-hooks.js";
 
 const darkThemeOptions = {
   groupStrokePlainLightnessShift: 15,
@@ -131,6 +135,7 @@ export const Treemap = ({ visible, configStore, implRef }) => {
     visible,
     configStore.includeResults
   );
+  useDocumentSelectionReset(documentSelectionStore, configStore.includeResults);
   const [selection] = useSelection(
     clusterSelectionStore,
     documentSelectionStore,

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import { VscListTree, VscSettings, VscQuestion } from "react-icons/vsc";
 
@@ -20,12 +20,26 @@ import { ResultList } from "./ui/results/ResultList.jsx";
 import { clusterStore, searchResultStore } from "./store/services.js";
 import {
   clusterSelectionStore,
+  documentSelectionStore,
   documentVisibilityStore
 } from "./store/selection.js";
 import { VisualizationWithList } from "@carrot2/app/ui/clusters/VisualizationWithList.jsx";
 import { Button } from "@blueprintjs/core";
 
 const ClusterListView = observer(ClusterList);
+
+// The list shows clusters only: there is no way to see or undo a selection
+// of individual results made in a visualization, so we drop it when
+// the list becomes the active view. The views component renders a view only
+// while it is active, so the effect runs on every render: there is no
+// transition of a "visible" flag to watch.
+const ClusterListOnlyView = () => {
+  useEffect(() => {
+    documentSelectionStore.clear();
+  });
+
+  return <ClusterListView />;
+};
 
 const treemapConfigStore = persistentStore("treemapConfig", {
   layout: "relaxed",
@@ -102,8 +116,8 @@ export const clusterViews = [
     views: {
       folders: {
         label: "list",
-        createContentElement: props => {
-          return <ClusterListView {...props} />;
+        createContentElement: () => {
+          return <ClusterListOnlyView />;
         },
         tools: []
       },

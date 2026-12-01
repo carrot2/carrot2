@@ -70,6 +70,21 @@ export const useDataObject = (clusters, documents, visible, includeResults) => {
   return [dataObject];
 };
 
+/**
+ * Clears the selection of individual results when the visualization
+ * stops showing them.
+ */
+export const useDocumentSelectionReset = (
+  documentSelectionStore,
+  includeResults
+) => {
+  useEffect(() => {
+    if (!includeResults) {
+      documentSelectionStore.clear();
+    }
+  }, [documentSelectionStore, includeResults]);
+};
+
 export const useSelection = (
   clusterSelectionStore,
   documentSelectionStore,
