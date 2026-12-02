@@ -2,16 +2,18 @@
   <h1>Getting started</h1>
 
   <p>
-    The quickest way to try Carrot<sup>2</sup> is to visit the
-    <a href="https://search.carrot2.org" target="_blank">on-line demo</a>.
+    The quickest way to try Carrot<sup>2</sup> is to
+    <a href="#local-installation">install it on your own machine</a> and
+    open the demo applications that come with it.
     For more options, such as Java or REST API, read on.
   </p>
 
-  <section id="online-demo">
-    <h2>On-line demo</h2>
+  <section id="demo-applications">
+    <h2>Demo applications</h2>
 
     <p>
-      You can use the <a href="https://search.carrot2.org" target="_blank">on-line demo</a> to play
+      Carrot<sup>2</sup> distribution comes with a search results clustering application.
+      Once you <a href="#local-installation">install Carrot<sup>2</sup></a>, you can use it to play
       with clustering of web search results provided by <a href="https://etools.ch">eTools</a> and
       explore medical documents from the <a href="https://www.ncbi.nlm.nih.gov/pubmed/">PubMed
       database</a>.
@@ -26,8 +28,8 @@
            alt="Carrot2 search results clustering application, dark theme.">
       <figcaption>
         <p>
-          Screenshot of the live <a href="https://search.carrot2.org">Carrot<sup>2</sup>
-          demo application</a> clustering search results for query <em>data mining</em>.
+          Screenshot of the Carrot<sup>2</sup> search results clustering application
+          showing clusters for query <em>data mining</em>.
         </p>
       </figcaption>
     </figure>
@@ -37,9 +39,8 @@
     <h2>Clustering your own data</h2>
 
     <p>
-      Part of the on-line demo is also the <a
-      href="https://search.carrot2.org/#/workbench">Carrot<sup>2</sup>
-      Clustering Workbench</a> &mdash; a more advanced application for clustering
+      Carrot<sup>2</sup> distribution also comes with the Carrot<sup>2</sup>
+      Clustering Workbench &mdash; a more advanced application for clustering
       content from files, Solr or Elasticsearch instances. You can use it to test Carrot<sup>2</sup>
       clustering with your own content.
     </p>
@@ -53,32 +54,18 @@
            alt="Carrot2 Clustering Workbench, dark theme.">
       <figcaption>
         <p>
-          Screenshot of the <a href="https://search.carrot2.org/#/workbench">Carrot<sup>2</sup>
-          Clustering Workbench</a> application clustering results from a local file.
+          Screenshot of the Carrot<sup>2</sup> Clustering Workbench application
+          clustering results from a local file.
         </p>
       </figcaption>
     </figure>
 
-    <div class="warning">
-      <strong>Heads up, limitations of on-line demos.</strong>
-
-      <p>
-        Please note that Workbench will transfer the contents of your files or search results to the
-        Carrot<sup>2</sup> server for clustering. The server will keep the data in memory for the
-        duration of the clustering process. None of the data you submit will be permanently stored
-        or logged.
-      </p>
-
-      <p>
-        Additionally, our server limits the rate and size of clustering requests to keep
-        the service from overloading.
-      </p>
-
-      <p>
-        If you'd rather keep your data private or hit the processing limits,
-        <a href="#local-installation">install Carrot<sup>2</sup> on your own machine</a>.
-      </p>
-    </div>
+    <p>
+      Workbench transfers the contents of your files or search results to the
+      Carrot<sup>2</sup> Document Clustering Server it was started from. The server keeps the data
+      in memory for the duration of the clustering process. None of the data you submit is
+      permanently stored or logged.
+    </p>
 
     <section id="excel-open-office-or-csv-spreadsheet">
       <h3>Excel, OpenOffice or CSV</h3>
@@ -163,8 +150,10 @@
 
         <li>
           <p>
-            Open <a href="https://search.carrot2.org/#/workbench" target="_blank">Carrot<sup>2</sup>
-            Clustering Workbench</a> in a modern browser.
+            <a href="#local-installation">Start Carrot<sup>2</sup></a> and open Carrot<sup>2</sup>
+            Clustering Workbench at
+            <a href="http://localhost:8080/frontend/#/workbench" target="_blank">http://localhost:8080/frontend/#/workbench</a>
+            in a modern browser.
           </p>
         </li>
 
@@ -273,8 +262,8 @@
     <h2>Local installation</h2>
 
     <p>
-      You can install Carrot<sup>2</sup> on your own machine to use the search results clustering
-      and Workbench applications without any limitations.
+      Install Carrot<sup>2</sup> on your own machine to use the search results clustering
+      and Workbench applications.
     </p>
 
     <p>

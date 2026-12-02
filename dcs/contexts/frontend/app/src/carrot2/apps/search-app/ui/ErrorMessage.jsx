@@ -73,21 +73,32 @@ export const HttpErrorMessage = ({ error, children }) => {
   );
 };
 
+// Distributions that run a public, rate-limited server (Lingo3G) can provide
+// a hint on how to get an installation without the limits.
+const UnlimitedDistributionInfo = () => {
+  const info = branding.createUnlimitedDistributionInfo?.();
+  if (!info) {
+    return null;
+  }
+
+  return (
+    <p>
+      <small className="light">{info}</small>
+    </p>
+  );
+};
+
 export const ClusteringServerRateLimitExceededError = () => {
   return (
     <div className="Error">
       <h2>Too many clustering requests</h2>
 
       <p>
-        You are making too many clustering requests for our little demo server
-        to handle. Please check back in a minute.
+        You are making too many clustering requests for the clustering server to
+        handle. Please check back in a minute.
       </p>
 
-      <p>
-        <small className="light">
-          {branding.createUnlimitedDistributionInfo()}
-        </small>
-      </p>
+      <UnlimitedDistributionInfo />
     </div>
   );
 };
@@ -98,15 +109,11 @@ export const ClusteringRequestSizeLimitExceededError = () => {
       <h2>Too much data to cluster</h2>
 
       <p>
-        You sent too much data for our little demo server to handle. Lower the
+        You sent too much data for the clustering server to handle. Lower the
         number of search results and try again.
       </p>
 
-      <p>
-        <small className="light">
-          {branding.createUnlimitedDistributionInfo()}
-        </small>
-      </p>
+      <UnlimitedDistributionInfo />
     </div>
   );
 };
