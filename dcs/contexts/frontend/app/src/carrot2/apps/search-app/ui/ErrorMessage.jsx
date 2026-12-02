@@ -2,8 +2,6 @@ import "./ErrorMessage.css";
 
 import React from "react";
 
-import { branding } from "@carrot2/config/branding.jsx";
-
 export const ErrorMessage = ({ children }) => {
   return (
     <div className="Error">
@@ -73,21 +71,6 @@ export const HttpErrorMessage = ({ error, children }) => {
   );
 };
 
-// Distributions that run a public, rate-limited server (Lingo3G) can provide
-// a hint on how to get an installation without the limits.
-const UnlimitedDistributionInfo = () => {
-  const info = branding.createUnlimitedDistributionInfo?.();
-  if (!info) {
-    return null;
-  }
-
-  return (
-    <p>
-      <small className="light">{info}</small>
-    </p>
-  );
-};
-
 export const ClusteringServerRateLimitExceededError = () => {
   return (
     <div className="Error">
@@ -97,8 +80,6 @@ export const ClusteringServerRateLimitExceededError = () => {
         You are making too many clustering requests for the clustering server to
         handle. Please check back in a minute.
       </p>
-
-      <UnlimitedDistributionInfo />
     </div>
   );
 };
@@ -112,8 +93,6 @@ export const ClusteringRequestSizeLimitExceededError = () => {
         You sent too much data for the clustering server to handle. Lower the
         number of search results and try again.
       </p>
-
-      <UnlimitedDistributionInfo />
     </div>
   );
 };
