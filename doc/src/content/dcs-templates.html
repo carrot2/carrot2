@@ -34,7 +34,7 @@
     <pre data-embed="./examples/cluster-request.json"></pre>
 
     <p>
-      Let's create a file called <code>04 foo.json</code> under DCS-relative path:
+      Let's create a file called <code>04 foo.json</code> under the DCS-relative path:
       <code>web/service/templates/04 foo.json</code>. The name (identifier)
       of the template is embedded in the file name: it is <code>foo</code>. The
       number in front of the alphanumeric name is always stripped (but it is used
@@ -44,7 +44,7 @@
     <pre data-embed="./examples/template.json"></pre>
 
     <p>
-      The <code>foo</code> template contains constant (but overrideable) elements
+      The <code>foo</code> template contains constant (but overridable) elements
       of our clustering query. Once the DCS is started we can see if the template
       has been loaded by looking at the startup log message or by
       running a GET query against the <code>/list</code> endpoint:
@@ -61,7 +61,7 @@
 
     <p>
       When posting the documents for clustering, use the
-      <code>template</code> request parameter to provide the the template name
+      <code>template</code> request parameter to provide the template name
       (<code>foo</code> in our case):
     </p>
 

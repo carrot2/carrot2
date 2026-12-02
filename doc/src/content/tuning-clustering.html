@@ -2,8 +2,8 @@
   <h1>Tuning clustering</h1>
 
   <p>
-    Carrot<sup>2</sup> algorithms should produce reasonably good clusters out-of-the
-    box for most inputs. If you'd like to fine-tune the quality or performance
+    Carrot<sup>2</sup> algorithms should produce reasonably good clusters out
+    of the box for most inputs. If you'd like to fine-tune the quality or performance
     of clustering, this article discusses the possible approaches.
   </p>
 
@@ -23,7 +23,7 @@
           <strong>Carrot<sup>2</sup> is designed for small to medium collections
             of documents</strong>. Carrot<sup>2</sup> algorithms perform in-memory
           clustering. For this reason, as a rule of thumb, Carrot<sup>2</sup>
-          should successfully deal with up to a thousand of documents, a few
+          should successfully deal with up to a thousand documents, a few
           paragraphs each. For algorithms designed to process millions of
           documents, check out <a href="https://mahout.apache.org/">the Apache Mahout project</a>
           or <a href="https://carrotsearch.com/lingo4g/">Carrot Search Lingo4G</a>.
@@ -33,10 +33,10 @@
       <li>
         <p>
           <strong>Provide a minimum of 100 documents</strong>. Carrot<sup>2</sup>
-          clustering algorithms work better with increasing amount of data. A hundred
+          clustering algorithms work better with an increasing amount of data. A hundred
           documents on input is probably the minimum for any statistical significance
           of features discovered by the algorithm. In general, an optimum number
-          of documents would probably fall between 100 and a few thousands.
+          of documents would probably fall between 100 and a few thousand.
           More than that may cause problems due to in-memory processing.
         </p>
       </li>
@@ -48,8 +48,8 @@
           documents are a result of some search query, provide contextual
           snippets related to that query (similar to what web search engines
           return), instead of full document content. Not only will this speed up
-          processing, but should also guide the clustering algorithm to discover
-          query-related spectrum of topics.
+          processing, but it should also guide the clustering algorithm to discover
+          a query-related spectrum of topics.
         </p>
       </li>
 
@@ -79,7 +79,7 @@
 
     <p>
       You can easily <a href="java-api-basics.html#tweaking-parameters">adjust
-      parameters in Java API</a>. If you call the REST API from Java code,
+      parameters in the Java API</a>. If you call the REST API from Java code,
       a robust way to override parameters is to
       <a href="rest-api-basics.html#models">use request model classes</a>.
     </p>
@@ -152,7 +152,7 @@
       Carrot<sup>2</sup> clustering algorithms have been designed to work really fast
       but the trade-off is that they store all the data structures in memory.
       The size of the Java virtual machine's heap will increase quickly
-      with longer overall size of input text. Also, the more documents you put on input and the longer
+      with the overall size of the input text. Also, the more documents you put on input and the longer
       the documents are, the longer the clustering will take.
     </p>
 
@@ -161,7 +161,7 @@
     </p>
 
     <section id="reduce-input-size">
-      <h3>Reduce size of input</h3>
+      <h3>Reduce the size of input</h3>
 
       <p>
         In many cases clustering short document excerpts may work just as well or
@@ -253,8 +253,8 @@
           <h5><code>maximumMatrixSize</code></h5>
 
           <p>
-            Lower maximum matrix size in <code>matrixBuilder</code>. This will cause the matrix
-            factorization algorithm to complete quicker and use less memory. The tradeoff is that with
+            Lower the maximum matrix size in <code>matrixBuilder</code>. This will cause the matrix
+            factorization algorithm to complete quicker and use less memory. The trade-off is that with
             small matrix sizes, Lingo may not be able to discover smaller clusters.
           </p>
         </section>

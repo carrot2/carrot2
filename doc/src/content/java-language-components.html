@@ -2,7 +2,7 @@
   <h1>Language Components</h1>
 
   <p>
-    In this section we describe the role and potential customisation options for language-specific
+    In this section we describe the role and potential customization options for language-specific
     heavyweight components.
   </p>
 
@@ -20,9 +20,9 @@
   </p>
 
   <ul>
-    <li>lemmatisation (stemming) routines,</li>
-    <li>tokenisation (word decomposition) and decompounding routines,</li>
-    <li>part of speech dictionaries,</li>
+    <li>lemmatization (stemming) routines,</li>
+    <li>tokenization (word decomposition) and decompounding routines,</li>
+    <li>part-of-speech dictionaries,</li>
     <li>word or label filters (<a href="dictionaries.html">dictionaries</a>).</li>
   </ul>
 
@@ -38,7 +38,6 @@
        data-fragment="component-enumeration"></pre>
 
   <p>
-    x
     The code above prints the following when executed, revealing providers
     and components supplied for the English language (other languages omitted):
   </p>
@@ -140,7 +139,7 @@
 
     <p>
       To restrict the number of loaded resources to only a subset of all available languages
-      (and/ or algorithms), use the loader's <code>limitToLanguages</code> and
+      (and/or algorithms), use the loader's <code>limitToLanguages</code> and
       <code>limitToAlgorithms</code> methods. Here is a full example that
       loads English resources from a class-relative classpath location:
     </p>
@@ -154,10 +153,10 @@
     </p>
 
     <p>
-      Note that language components loader does not track changes or reload anything
+      Note that the language components loader does not track changes or reload anything
       automatically (this would be a costly operation). If your lexical resources
       change often, you'll have to resort to ephemeral dictionaries or
-      a custom implementation of filtering interfaces above.
+      a custom implementation of the filtering interfaces above.
     </p>
   </section>
 
@@ -237,7 +236,7 @@
     <p>
       All language extensions live under the <code>org.carrot2.lang</code> artifact
       group namespace. Note that many of them come with sizeable
-      own dependencies like <a href="https://lucene.apache.org/">Apache Lucene</a>
+      dependencies of their own, like <a href="https://lucene.apache.org/">Apache Lucene</a>
       analyzers or dictionaries.
     </p>
 

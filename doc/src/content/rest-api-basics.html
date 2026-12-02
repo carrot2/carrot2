@@ -23,7 +23,7 @@
     <li>
       <p>
         a search engine-like application for clustering data from public sources,
-        such web search results or PubMed abstracts,
+        such as web search results or PubMed abstracts,
       </p>
     </li>
 
@@ -45,7 +45,7 @@
 
     <li>
       <p>
-        built-in <a href="https://www.eclipse.org/jetty/" target="_blank">Jetty</a> HTTP server,
+        a built-in <a href="https://www.eclipse.org/jetty/" target="_blank">Jetty</a> HTTP server,
       </p>
     </li>
 
@@ -72,7 +72,7 @@
     <ol>
       <li>
         <p>
-          Make sure you have Java 21 or later available in your system or use a docker
+          Make sure you have Java 21 or later available in your system or use a Docker
           container to run the DCS.
         </p>
       </li>
@@ -120,7 +120,7 @@
 
         <p>
           If you need to alter the
-          default JVM options (for example increase the heap), define the <code>DCS_OPTS</code>
+          default JVM options (for example, to increase the heap), define the <code>DCS_OPTS</code>
           environment variable and pass any required Java JVM options there. For example (Linux):
         </p>
         <pre data-language="shell">$ export DCS_OPTS=-Xmx2g</pre>
@@ -128,8 +128,8 @@
 
       <li>
         <p>
-          Alternatively, you may use a docker container to run the DCS. Here is an example using
-          Java 21 and alpine linux:
+          Alternatively, you may use a Docker container to run the DCS. Here is an example using
+          Java 21 and Alpine Linux:
         </p>
 
         <pre data-language="shell">
@@ -167,7 +167,7 @@
             &ndash; Carrot<sup>2</sup> Clustering Workbench,
           </li>
           <li>
-            <a href="http://localhost:8080/javadoc" target="_blank">http://localhost:8080/doc</a>
+            <a href="http://localhost:8080/doc" target="_blank">http://localhost:8080/doc</a>
             &ndash; this documentation.
           </li>
         </ul>
@@ -183,11 +183,11 @@
     </p>
 
     <dl>
-      <dt>/service/clustering</dt>
+      <dt>/service/cluster</dt>
       <dd>
         Performs <a href="#clustering">clustering</a> of the documents
         provided in JSON format, returns clusters in JSON format.
-        This endpoint is stateless, the result is fully determined by the
+        This endpoint is stateless; the result is fully determined by the
         contents of the request JSON.
       </dd>
 
@@ -200,7 +200,7 @@
 
     <p>
       The simplest way to perform clustering is to invoke the
-      <a href="#clustering">/service/cluster</a> with a hardcoded algorithm and
+      <a href="#clustering">/service/cluster</a> endpoint with a hardcoded algorithm and
       language, such as <code>Lingo</code> and <code>English</code>. In a more
       advanced scenario, you may want to first request the list of algorithms
       and languages from <a href="#service-configuration">/service/list</a>.
@@ -300,7 +300,7 @@
 
         <p>
           The easiest way to tune parameter values is to use Carrot<sup>2</sup>
-          Workbench, where you can observe the results in real-time and <a
+          Workbench, where you can observe the results in real time and <a
           href="tuning-clustering.html#tuning-parameters:workbench">get the
           parameter JSON</a> ready to paste into your request.
         </p>
@@ -368,8 +368,8 @@
 
       <p>
         We need to know the algorithm to be used for clustering and the language
-        in which our documents are written, so that an appropriate preprocessing
-        is applied to input text before clustering. In this example we will use
+        in which our documents are written, so that appropriate preprocessing is
+        applied to the input text before clustering. In this example we will use
         hardcoded values for the <code>Lingo</code> algorithm and the <code>English</code>
         language.
       </p>
@@ -388,7 +388,7 @@
       </p>
 
       <p>
-        The response contains puts documents <code>1</code> and <code>2</code>
+        The response puts documents <code>1</code> and <code>2</code>
         in the <em>Firefox</em> cluster and documents <code>0</code> and
         <code>1</code> in the <em>Windows</em> cluster. This illustrates the
         fact that certain algorithms can assign the same document to multiple
@@ -437,7 +437,7 @@
       </p>
 
       <p>
-        The following request excludes from labelling all phrases containing
+        The following request excludes from labeling all phrases containing
         the word <em>issue</em> and also the word <em>configuration</em>.
         See the <a href="dictionaries.html">Dictionaries</a> page for a detailed
         description of dictionary types and entry syntax.
@@ -493,7 +493,7 @@
     <p>
       Note that each algorithm has an associated list of languages it supports.
       The <code>templates</code> block enumerates preconfigured
-      <a href="dcs-templates.html">request templates </a>.
+      <a href="dcs-templates.html">request templates</a>.
     </p>
   </section>
 
@@ -502,7 +502,7 @@
 
     <p>
       While it is perfectly fine to assemble the request JSON by hand, the DCS distribution
-      comes with data model Java classes that can be used to build request and parse responses.
+      comes with data model Java classes that can be used to build requests and parse responses.
       The example shown in the previous section can be expressed in Java code by the
       following snippet:
     </p>
@@ -511,9 +511,9 @@
          data-fragment="build-request"></pre>
 
     <p>
-      The request can be then serialized into JSON using the
+      The request can then be serialized into JSON using the
       <a href="https://github.com/FasterXML/jackson">Jackson</a> library. The DCS Java examples
-      contain a few command-line applications that make extensive use of these model classes, please
+      contain a few command-line applications that make extensive use of these model classes; please
       refer to them for details.
     </p>
 
@@ -529,7 +529,7 @@
     <p>
       The DCS comes with an <a href="https://github.com/OAI/OpenAPI-Specification">OpenAPI</a>
       service specification descriptor, by default accessible at:
-      <a href="http://localhost:8080/service/openapi/dcs.yaml">http://localhost:8080/service/openapi/dcs.yaml</a>
+      <a href="http://localhost:8080/service/openapi/dcs.yaml">http://localhost:8080/service/openapi/dcs.yaml</a>.
       This descriptor contains documentation and working examples for all service endpoints and
       parameters.
     </p>
@@ -546,10 +546,10 @@
 
     <figure class="round">
       <img src="images/rapidoc.png"
-           alt="RapiDoc's representation of DCS's OpenAPI descriptor.">
+           alt="RapiDoc's representation of the DCS OpenAPI descriptor.">
       <figcaption>
         <p>
-          RapiDoc's representation of DCS's OpenAPI descriptor.
+          RapiDoc's representation of the DCS OpenAPI descriptor.
         </p>
       </figcaption>
     </figure>

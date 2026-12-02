@@ -12,7 +12,7 @@
     clustering content in a specific language. Carrot<sup>2</sup> comes
     with basic dictionary files for all the supported languages. Additionally,
     you can provide per-request dictionaries in the REST API and configure
-    ephemeral dictionaries using Java API.
+    ephemeral dictionaries using the Java API.
   </p>
 
   <section id="types-of-dictionaries">
@@ -95,7 +95,7 @@
       <p>
         By default, Carrot<sup>2</sup> Java API will try to read dictionaries
         from the JAR file from which the supplier of its corresponding
-        <code>LanguageComponents</code> implementation comes from. The following
+        <code>LanguageComponents</code> implementation comes. The following
         table presents source JARs and their resource package
         for the languages of the standard Carrot<sup>2</sup> distribution.
       </p>
@@ -184,14 +184,14 @@
         </table>
         <figcaption>
           <p>
-            Location of dictionary resources for a corresponding languages in the standard
+            Location of dictionary resources for the corresponding languages in the standard
             Carrot<sup>2</sup> distribution.
           </p>
         </figcaption>
       </figure>
 
       <p>
-        Note that you should not modify the default dictionaries in-place.
+        Note that you should not modify the default dictionaries in place.
         Instead, copy the relevant dictionaries to your application-specific
         location and <a href="java-api-basics.html#customizing-dictionaries">load
         them from that location</a>.
@@ -203,7 +203,7 @@
     <h2>Syntax</h2>
 
     <p>
-      Both the word- and label filter dictionaries use a common syntax based on
+      Both the word and label filter dictionaries use a common syntax based on
       <em>matchers</em>. An example word or label filter dictionary is shown below.
     </p>
 
@@ -239,10 +239,10 @@
 
       <p>
         On the other hand, when performing <strong>label filtering</strong>,
-        Carrot<sup>2</sup> will use the <strong>case sensitive</strong> version
+        Carrot<sup>2</sup> will use the <strong>case-sensitive</strong> version
         of the label, as produced by the clustering algorithm. This means that
         your label filtering entries must take character case into account
-        or use a matcher type which is oblivious of character case, such as the
+        or use a matcher type which is oblivious to character case, such as the
         <a href="#syntax:glob-matcher"><code>glob</code></a> matcher.
       </p>
     </div>
@@ -322,8 +322,8 @@
           </li>
           <li>
             <p>
-              A token put in single or double quotes, for example <code>"Rating***"</code> is taken literally: matching
-              is case-sensitive, <code>*</code> character inside quoted tokens is allowed and compared literally.
+              A token put in single or double quotes, for example <code>"Rating***"</code>, is taken literally: matching
+              is case-sensitive, the <code>*</code> character inside quoted tokens is allowed and compared literally.
             </p>
           </li>
           <li>
@@ -373,20 +373,20 @@
               <li>
                 <p>
                   Wildcard characters (<code>*</code>, <code>+</code>) cannot be used to express prefixes or suffixes.
-                  For example, <code>programm*</code>, is not supported.
+                  For example, <code>programm*</code> is not supported.
                 </p>
               </li>
               <li>
                 <p>
                   <code>*?</code> and <code>+?</code> wildcards are <em>reluctant</em> matchers in
-                  regular expression matching sense: that is, they match the <em>minimal</em>
+                  the regular expression matching sense: that is, they match the <em>minimal</em>
                   sequence of tokens until the next token in the pattern.
                 </p>
               </li>
               <li>
                 <p>
                   <code>*</code> and <code>+</code> wildcards are <em>possessive</em> matchers in
-                  regular expression matching sense: that is, they match the <em>maximum</em>
+                  the regular expression matching sense: that is, they match the <em>maximum</em>
                   sequence of tokens until the next token in the pattern.
                 </p>
               </li>
@@ -405,7 +405,7 @@
 
         <p>
           The following table shows a number of example glob entries. The
-          "Non-matching strings" column also has an explanation why there is no
+          "Non-matching strings" column also has an explanation of why there is no
           match.
         </p>
 
@@ -427,8 +427,8 @@
             </td>
             <td>
               <p><code>more informations</code><span class="explanation">'informations' does not match pattern token 'information'.</span></p>
-              <p><code>more information about</code><span class="explanation">Pattern does not contain wildards, only 2-word strings can match.</span></p>
-              <p><code>some more information</code><span class="explanation">Pattern does not contain wildards, only 2-word strings can match.</span></p>
+              <p><code>more information about</code><span class="explanation">Pattern does not contain wildcards, only 2-word strings can match.</span></p>
+              <p><code>some more information</code><span class="explanation">Pattern does not contain wildcards, only 2-word strings can match.</span></p>
             </td>
           </tr>
 
@@ -513,7 +513,7 @@
             <td><code>\"information\"</code></td>
             <td>
               <p><code>"information"</code></p>
-              <p><code>"INFOrmation"</code><span class="explanation">Escaped quotes are taken literally, so match is case-insensitive</span></p>
+              <p><code>"INFOrmation"</code><span class="explanation">Escaped quotes are taken literally, so the match is case-insensitive.</span></p>
             </td>
             <td>
               <p><code>information</code><span class="explanation">Escaped quotes not found in the string being matched.</span></p>
@@ -579,7 +579,7 @@
           Regular expression-based matching is a powerful mechanism, but
           it can also result in a dramatic decrease of clustering performance.
           Therefore, it should be used only when a similar effect cannot be
-          achieved by reasonable number of
+          achieved by a reasonable number of
           <a href="#syntax:exact-matcher"><code>exact</code></a>
           and <a href="#syntax:glob-matcher"><code>glob</code></a> matching entries.
         </p>
@@ -593,14 +593,14 @@
     <p>
       In some contexts, it may be desirable to apply additional label
       or word exclusions for a specific clustering request. One example is
-      allowing the users to interactively tune the exclusions directory
+      allowing the users to interactively tune the exclusions dictionary
       while observing the results in real time.
     </p>
 
     <p>
       Providing per-request dictionaries is possible both in the Java API,
-      where the <a href="java-language-components.html#ephemeral-dictionaries">
-      ephemeral dictionaries</a> is a better term, and in the
+      where <a href="java-language-components.html#ephemeral-dictionaries">ephemeral
+      dictionaries</a> is a better term, and in the
       <a href="rest-api-basics.html#per-request-dictionaries">REST API</a>.
       In both cases, the available set of filters and matcher syntax is the same
       as described in this section. The per-request dictionaries are added
@@ -610,7 +610,7 @@
     <p>
       Please note that using per-request dictionaries will incur an extra
       performance cost associated with parsing the provided dictionary entries.
-      In case of interactive label exclusion tuning, you may want to transfer
+      In the case of interactive label exclusion tuning, you may want to transfer
       the newly created dictionary entries to the main dictionary file,
       so that the exclusions apply for all further clustering requests.
     </p>

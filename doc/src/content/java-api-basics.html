@@ -32,8 +32,8 @@
 
       <p>
         Additional JARs may be required to cluster documents in languages other than English.
-        Please refer to the <a href="java-language-components.html#other-languages">Language components</a> to
-        see what's needed.
+        Please refer to the <a href="java-language-components.html#other-languages">Language components</a> section
+        to see what's needed.
       </p>
     </div>
 
@@ -48,7 +48,7 @@
     <h2>API workflow</h2>
 
     <p>
-      Using Carrot<sup>2</sup> Java API consists of the following steps:
+      Using the Carrot<sup>2</sup> Java API consists of the following steps:
     </p>
 
     <ol>
@@ -81,7 +81,7 @@
 
       <p>
         Lightweight components, such as clustering algorithm instances, are cheap
-        to instantiate so you can create a throw-away instance on-demand for
+        to instantiate so you can create a throw-away instance on demand for
         each clustering call.
       </p>
     </section>
@@ -132,7 +132,7 @@
       <p>
         Because the field visitor interface is a single method, it can be implemented using a closure.
         We convert the above data array into document instances dynamically using Java streams.
-        Note how we only expose the title and the snippet fields, the URL is omitted because
+        Note how we only expose the title and the snippet fields; the URL is omitted because
         it is not really clusterable text content.
       </p>
 
@@ -182,7 +182,7 @@ Data Mining Techniques, documents: 11</pre>
       When a parameter's type is an interface, the concrete type variable can
       be declared and configured prior to setting the final parameter. Local-variable
       type inference (<code>var</code>) available from Java 10 on is useful to keep these
-      declaration compact and still have the compiler (and IDE) provide field suggestions upon
+      declarations compact and still have the compiler (and IDE) provide field suggestions upon
       typing:
     </p>
 
@@ -224,7 +224,7 @@ Data Mining Techniques, documents: 11</pre>
       dictionaries</a> for temporary per-clustering word and label filtering,
       <a href="java-language-components.html#tweaking-components-directly">LanguageComponents
       customization</a> for replacing a stemmer or custom filtering,
-      <a href="java-language-components.html#other-languages">support for other languages</a>.
+      and <a href="java-language-components.html#other-languages">support for other languages</a>.
     </p>
   </section>
 </article>
