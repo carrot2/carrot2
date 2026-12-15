@@ -1,4 +1,3 @@
-
 import org.apache.tools.ant.filters.*
 
 apply plugin: 'java-library'
@@ -27,13 +26,13 @@ def buildDistribution = tasks.register("buildDistribution", Sync, {
       antPrj.setProperty(k.toString(), v.toString())
     }
     antPrj.setProperty("version.lucene-analysis-icu", getResolvedVersion(
-            libs.lucene.analysis.icu.get(),
-            configurations.testRuntimeClasspath
-            ))
+      libs.lucene.analysis.icu.get(),
+      configurations.testRuntimeClasspath
+    ))
     antPrj.setProperty("version.junit", getResolvedVersion(
-            libs.junit.get(),
-            configurations.testRuntimeClasspath
-            ))
+      libs.junit.get(),
+      configurations.testRuntimeClasspath
+    ))
   }
 
   from(project.projectDir, {

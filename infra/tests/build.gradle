@@ -12,4 +12,3 @@ dependencies {
   api libs.log4j.core
   api libs.log4j.slf4j2
 }
-

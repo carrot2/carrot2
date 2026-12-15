@@ -23,8 +23,8 @@ status.id = status.branch + "/" + status.abbrRev + (status.clean ? "" : "-dirty"
 if (!status.clean) {
   // Changed files are reported in git's porcelain v2 format; keep the paths only.
   def changedFiles = gitInfo.getting("git.changed-files").get().readLines()
-      .findAll { !it.isBlank() }
-      .collect { it.split(/\s+/).last() }
+    .findAll { !it.isBlank() }
+    .collect { it.split(/\s+/).last() }
   logger.warn("Git status indicates dirty checkout, changed files: {}", changedFiles)
 }
 

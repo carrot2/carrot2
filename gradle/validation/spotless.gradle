@@ -1,4 +1,3 @@
-
 // Don't use spotlessjs because it's terribly slow. Run prettier via npm.
 configure(project(":dcs:contexts:frontend")) { prj ->
   prj.apply plugin: 'com.github.node-gradle.node'
@@ -24,16 +23,16 @@ configure(project(":dcs:contexts:frontend")) { prj ->
     File tsOutput = file("${buildDir}/prettier/${task.name}.txt")
 
     inputs.files(fileTree(dir: ".",
-    // narrow down the list so that node_modules isn't scanned.
-    includes: [
-      "app/**",
-      "theme/**",
-      "ui/**"
-    ],
-    // Apply the same exclusions as in .prettierignore.
-    excludes: file(".prettierignore").readLines("UTF-8").findAll {
-      !it.isBlank()
-    }))
+      // narrow down the list so that node_modules isn't scanned.
+      includes: [
+        "app/**",
+        "theme/**",
+        "ui/**"
+      ],
+      // Apply the same exclusions as in .prettierignore.
+      excludes: file(".prettierignore").readLines("UTF-8").findAll {
+        !it.isBlank()
+      }))
     outputs.file(tsOutput)
 
     doLast {

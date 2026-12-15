@@ -19,10 +19,8 @@ dependencies {
   jsonDoclet project(":infra:jsondoclet")
 }
 
-spotless {
-  java {
-    targetExclude "**/nanojson/*", "**/ExtendedWhitespaceTokenizerImpl.java*"
-  }
+googleJavaFormat {
+  exclude "**/nanojson/*", "**/ExtendedWhitespaceTokenizerImpl.java*"
 }
 
 ext {
@@ -44,7 +42,7 @@ javadoc {
   (options as StandardJavadocDocletOptions).with {
     overview(file("src/main/java/overview.html").toString())
     linksOffline('https://docs.oracle.com/en/java/javase/21/docs/api/',
-        rootProject.file('etc/javadoc/21').toString())
+      rootProject.file('etc/javadoc/21').toString())
   }
 }
 
@@ -77,6 +75,11 @@ def jsonJavadoc = tasks.register("jsonJavadoc", Javadoc, {
 
 compileJava.dependsOn jflex
 sourcesJar.dependsOn jflex
+
+// jflex generates sources under src/, scanned by google-java-format tasks.
+tasks.withType(com.carrotsearch.gradle.buildinfra.googlejavaformat.GoogleJavaFormatTask).configureEach {
+  mustRunAfter jflex
+}
 
 artifacts {
   add("jsonJavadoc", jsonJavadocDir, {

@@ -1,4 +1,3 @@
-
 import org.apache.tools.ant.filters.*
 
 apply plugin: 'java'
@@ -30,17 +29,17 @@ task buildDistribution(type: Sync) {
 
   doFirst {
     antPrj.setProperty("version.jackson-databind", getResolvedVersion(
-        libs.jackson.databind.get(),
-        configurations.runtimeClasspath
-        ))
+      libs.jackson.databind.get(),
+      configurations.runtimeClasspath
+    ))
     antPrj.setProperty("version.httpclient", getResolvedVersion(
-            libs.httpclient.get(),
-            configurations.runtimeClasspath
-            ))
+      libs.httpclient.get(),
+      configurations.runtimeClasspath
+    ))
     antPrj.setProperty("version.launcher", getResolvedVersion(
-            libs.carrotsearch.console.launcher.get(),
-            configurations.runtimeClasspath
-            ))
+      libs.carrotsearch.console.launcher.get(),
+      configurations.runtimeClasspath
+    ))
   }
 
   from(project.projectDir, {
@@ -62,4 +61,3 @@ artifacts {
     builtBy tasks.buildDistribution
   }
 }
-

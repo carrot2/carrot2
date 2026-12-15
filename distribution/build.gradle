@@ -88,8 +88,8 @@ task bambooProps {
   outputs.file bambooPropsFile
 
   doFirst {
-    def Properties p = new Properties();
-    p.putAll(storedProps);
+    def Properties p = new Properties()
+    p.putAll(storedProps)
     Files.newBufferedWriter(bambooPropsFile.toPath()).withCloseable { w ->
       p.store(w, "Build properties file")
     }
