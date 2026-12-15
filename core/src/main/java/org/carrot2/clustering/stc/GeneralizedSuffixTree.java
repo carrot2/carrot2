@@ -159,7 +159,6 @@ final class GeneralizedSuffixTree {
       return bsets.get(level);
     }
   }
-  ;
 
   /* */
   private GeneralizedSuffixTree() {}

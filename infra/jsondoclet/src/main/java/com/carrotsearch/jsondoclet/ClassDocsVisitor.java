@@ -27,10 +27,9 @@ public class ClassDocsVisitor extends SimpleElementVisitor9<ClassDocsVisitor, Co
 
       e.getEnclosedElements().stream()
           .filter(element -> element.getKind().isField())
-          .forEach(
-              element -> {
-                element.accept(new FieldDocsVisitor(classDocs.fields), context);
-              });
+          .forEach(element -> {
+            element.accept(new FieldDocsVisitor(classDocs.fields), context);
+          });
     }
     return this;
   }

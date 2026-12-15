@@ -75,7 +75,6 @@ task collectScripts(type: Sync) {
   }
 
   doFirst {
-    def foo = libs.carrotsearch.progresso.jvmversion
     antPrj.setProperty("minjava", libs.versions.minJava.get())
     antPrj.setProperty("jvmversion.version", getResolvedVersion(libs.carrotsearch.progresso.jvmversion.get(), configurations.runtimeClasspath))
   }
@@ -148,21 +147,21 @@ task collectExamples(type: Sync) {
 
 task distDirBare {
   dependsOn collectScripts,
-  collectDependencies,
-  collectCtxService,
-  collectCtxRoot
+    collectDependencies,
+    collectCtxService,
+    collectCtxRoot
 
   outputs.file("$outputDir")
 }
 
 task distDir {
   dependsOn collectScripts,
-  collectDependencies,
-  collectCtxService,
-  collectCtxRoot,
-  collectCtxJavadoc,
-  collectCtxFrontend,
-  collectExamples
+    collectDependencies,
+    collectCtxService,
+    collectCtxRoot,
+    collectCtxJavadoc,
+    collectCtxFrontend,
+    collectExamples
 
   if (!project.hasProperty("intellij.launch.skipDocs")) {
     dependsOn collectCtxDoc
@@ -194,4 +193,3 @@ artifacts {
     builtBy distDir
   }
 }
-

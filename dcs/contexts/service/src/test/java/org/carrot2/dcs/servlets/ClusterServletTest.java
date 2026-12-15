@@ -91,7 +91,7 @@ public class ClusterServletTest extends AbstractServletTest {
 
     AtomicInteger returnedStatus = new AtomicInteger();
     doAnswer(
-            (a) -> {
+            a -> {
               returnedStatus.set(a.getArgument(0));
               return null;
             })

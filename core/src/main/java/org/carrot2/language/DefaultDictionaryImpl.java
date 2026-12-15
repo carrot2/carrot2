@@ -52,13 +52,13 @@ public class DefaultDictionaryImpl extends AttrComposite
   @Override
   public StopwordFilter compileStopwordFilter() {
     Predicate<String> compiled = compile();
-    return (t) -> !compiled.test(t.toString());
+    return t -> !compiled.test(t.toString());
   }
 
   @Override
   public LabelFilter compileLabelFilter() {
     Predicate<String> compiled = compile();
-    return (t) -> !compiled.test(t.toString());
+    return t -> !compiled.test(t.toString());
   }
 
   private Predicate<String> compile() {
@@ -75,11 +75,11 @@ public class DefaultDictionaryImpl extends AttrComposite
 
     if (!regexp.isEmpty()) {
       Pattern compiled = union(compile(toSet(regexp.get())));
-      predicates.add((label) -> compiled.matcher(label).find());
+      predicates.add(label -> compiled.matcher(label).find());
     }
 
     if (predicates.isEmpty()) {
-      return (v) -> false;
+      return v -> false;
     } else {
       var it = predicates.iterator();
       var p = it.next();

@@ -78,10 +78,9 @@ public class DcsServiceTest extends AbstractDcsTest {
             .assertStatus(HttpServletResponse.SC_NOT_FOUND);
 
     Assertions.assertThat(httpResponse.headers())
-        .allSatisfy(
-            header -> {
-              Assertions.assertThat(header.getValue()).doesNotContainIgnoringCase("jetty");
-            });
+        .allSatisfy(header -> {
+          Assertions.assertThat(header.getValue()).doesNotContainIgnoringCase("jetty");
+        });
 
     String body = httpResponse.bodyAsUtf8();
     Assertions.assertThat(body)

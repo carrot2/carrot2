@@ -65,7 +65,7 @@ public class AttrsTest extends TestBase {
       attributes.register(
           "entries",
           AttrObjectArray.builder(Entry.class, Entry::new)
-              .getset(() -> entries, (list) -> entries = list)
+              .getset(() -> entries, list -> entries = list)
               .defaultValue(null));
     }
   }
@@ -80,7 +80,7 @@ public class AttrsTest extends TestBase {
         attributes.register(
             "adhoc",
             AttrObject.builder(AdHocDict.class)
-                .getset(() -> adHocDict, (v) -> adHocDict = v)
+                .getset(() -> adHocDict, v -> adHocDict = v)
                 .defaultValue(AdHocDict1::new));
       }
     }
@@ -132,26 +132,24 @@ public class AttrsTest extends TestBase {
     mapper.alias("clazz", Clazz.class, () -> new Clazz());
 
     Assertions.assertThatExceptionOfType(IllegalArgumentException.class)
-        .isThrownBy(
-            () -> {
-              Map<String, Object> map = Collections.singletonMap("extraKey", "");
-              Attrs.populate(new Clazz(), map, mapper::fromName);
-            });
+        .isThrownBy(() -> {
+          Map<String, Object> map = Collections.singletonMap("extraKey", "");
+          Attrs.populate(new Clazz(), map, mapper::fromName);
+        });
 
     Assertions.assertThatExceptionOfType(IllegalArgumentException.class)
-        .isThrownBy(
-            () -> {
-              Map<String, Object> map =
-                  Collections.singletonMap(
-                      "attrObject", Collections.singletonMap("extraKey", "invalid-value"));
-              Attrs.populate(new Clazz(), map, mapper::fromName);
-            });
+        .isThrownBy(() -> {
+          Map<String, Object> map =
+              Collections.singletonMap(
+                  "attrObject", Collections.singletonMap("extraKey", "invalid-value"));
+          Attrs.populate(new Clazz(), map, mapper::fromName);
+        });
 
     for (Object value : Arrays.asList(true, false, null)) {
       checkValueLegal(mapper, new Clazz(), "attrBoolean", value);
     }
     for (Object value : Arrays.asList(10, "true", 10d, new Object[0], new ArrayList<>())) {
-      checkValueIllegal(mapper, new Clazz(), "attrBoolean", (c) -> c.attrBoolean.get(), value);
+      checkValueIllegal(mapper, new Clazz(), "attrBoolean", c -> c.attrBoolean.get(), value);
     }
 
     for (Object value : Arrays.asList(10, 10f, 10d, null)) {
@@ -167,21 +165,21 @@ public class AttrsTest extends TestBase {
             Double.NaN,
             new Object[0],
             new ArrayList<>())) {
-      checkValueIllegal(mapper, new Clazz(), "attrInteger", (c) -> c.attrInteger.get(), value);
+      checkValueIllegal(mapper, new Clazz(), "attrInteger", c -> c.attrInteger.get(), value);
     }
 
     for (Object value : Arrays.asList(10, 10f, 10d, null, Double.NaN, Double.MAX_VALUE)) {
       checkValueLegal(mapper, new Clazz(), "attrDouble", value);
     }
     for (Object value : Arrays.asList(true, "true", new Object[0], new ArrayList<>())) {
-      checkValueIllegal(mapper, new Clazz(), "attrDouble", (c) -> c.attrDouble.get(), value);
+      checkValueIllegal(mapper, new Clazz(), "attrDouble", c -> c.attrDouble.get(), value);
     }
 
     for (Object value : Arrays.asList(null, "abc", "")) {
       checkValueLegal(mapper, new Clazz(), "attrString", value);
     }
     for (Object value : Arrays.asList(true, 10, 10d, new Object[0], new ArrayList<>())) {
-      checkValueIllegal(mapper, new Clazz(), "attrString", (c) -> c.attrString.get(), value);
+      checkValueIllegal(mapper, new Clazz(), "attrString", c -> c.attrString.get(), value);
     }
 
     for (Object value : Arrays.asList(null, EnumClazz.FOO, EnumClazz.FOO.name())) {
@@ -189,7 +187,7 @@ public class AttrsTest extends TestBase {
     }
     for (Object value :
         Arrays.asList(true, 10, 10d, "NONVALUE", new Object[0], new ArrayList<>())) {
-      checkValueIllegal(mapper, new Clazz(), "attrEnum", (c) -> c.attrEnum.get(), value);
+      checkValueIllegal(mapper, new Clazz(), "attrEnum", c -> c.attrEnum.get(), value);
     }
 
     for (Object value : Arrays.asList(null, new HashMap<>())) {
@@ -205,7 +203,7 @@ public class AttrsTest extends TestBase {
             new Object(),
             new Object[0],
             new ArrayList<>())) {
-      checkValueIllegal(mapper, new Clazz(), "attrObject", (c) -> c.attrObject.get(), value);
+      checkValueIllegal(mapper, new Clazz(), "attrObject", c -> c.attrObject.get(), value);
     }
 
     for (Object value :
@@ -218,7 +216,7 @@ public class AttrsTest extends TestBase {
     for (Object value :
         Arrays.asList(true, 10, 10d, new Object(), new Object[] {"invalid-value"})) {
       checkValueIllegal(
-          mapper, new Clazz(), "attrObjectArray", (c) -> c.attrObjectArray.get(), value);
+          mapper, new Clazz(), "attrObjectArray", c -> c.attrObjectArray.get(), value);
     }
   }
 

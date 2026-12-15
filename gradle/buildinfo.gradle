@@ -1,4 +1,3 @@
-
 import java.time.*
 import java.time.temporal.*
 
@@ -21,4 +20,3 @@ ext.replaceTokens = [
   * : replaceTokensTrigger,
   "product.buildInstant": now.toInstant().toString(),
 ]
-

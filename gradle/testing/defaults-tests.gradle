@@ -31,4 +31,3 @@ allprojects {
     task.jvmArgs("-XX:+HeapDumpOnOutOfMemoryError")
   }
 }
-

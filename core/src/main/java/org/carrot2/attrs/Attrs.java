@@ -311,34 +311,33 @@ public final class Attrs {
 
           List<T> entries =
               array.stream()
-                  .map(
-                      entry -> {
-                        @SuppressWarnings("unchecked")
-                        Map<String, Object> submap = safeCast(entry, key, Map.class);
-                        if (submap == null) {
-                          return null;
-                        } else {
-                          submap = new LinkedHashMap<>(submap);
-                          T entryValue;
-                          if (submap.containsKey(KEY_TYPE)) {
-                            String entryValueType =
-                                safeCast(submap.remove(KEY_TYPE), KEY_TYPE, String.class);
-                            entryValue =
-                                safeCast(
-                                    classToInstance.apply(entryValueType),
-                                    key,
-                                    attr.getInterfaceClass());
-                          } else {
-                            entryValue = notNull(key, attr.newDefaultEntryValue());
-                          }
+                  .map(entry -> {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> submap = safeCast(entry, key, Map.class);
+                    if (submap == null) {
+                      return null;
+                    } else {
+                      submap = new LinkedHashMap<>(submap);
+                      T entryValue;
+                      if (submap.containsKey(KEY_TYPE)) {
+                        String entryValueType =
+                            safeCast(submap.remove(KEY_TYPE), KEY_TYPE, String.class);
+                        entryValue =
+                            safeCast(
+                                classToInstance.apply(entryValueType),
+                                key,
+                                attr.getInterfaceClass());
+                      } else {
+                        entryValue = notNull(key, attr.newDefaultEntryValue());
+                      }
 
-                          FromMapVisitor visitor = new FromMapVisitor(submap, classToInstance);
-                          entryValue.accept(visitor);
-                          visitor.ensureKeysConsumed();
+                      FromMapVisitor visitor = new FromMapVisitor(submap, classToInstance);
+                      entryValue.accept(visitor);
+                      visitor.ensureKeysConsumed();
 
-                          return entryValue;
-                        }
-                      })
+                      return entryValue;
+                    }
+                  })
                   .collect(Collectors.toList());
 
           attr.set(entries);
@@ -500,15 +499,14 @@ public final class Attrs {
       if (values != null) {
         Object[] array =
             values.stream()
-                .map(
-                    currentValue -> {
-                      Map<String, Object> submap = new LinkedHashMap<>();
-                      if (!attr.isDefaultClass(currentValue)) {
-                        submap.put(KEY_TYPE, objectToClass.apply(currentValue));
-                      }
-                      currentValue.accept(new ToMapVisitor(submap, objectToClass));
-                      return submap;
-                    })
+                .map(currentValue -> {
+                  Map<String, Object> submap = new LinkedHashMap<>();
+                  if (!attr.isDefaultClass(currentValue)) {
+                    submap.put(KEY_TYPE, objectToClass.apply(currentValue));
+                  }
+                  currentValue.accept(new ToMapVisitor(submap, objectToClass));
+                  return submap;
+                })
                 .toArray();
         map.put(key, array);
       } else {

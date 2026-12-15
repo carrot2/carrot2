@@ -57,19 +57,17 @@ public class ClusteringAlgorithmTest extends TestBase {
           public <T extends Document> List<Cluster<T>> cluster(
               Stream<? extends T> documents, LanguageComponents languageComponents) {
             Cluster<T> root = new Cluster<>();
-            documents.forEachOrdered(
-                doc -> {
-                  HashSet<String> fields = new HashSet<>();
-                  doc.visitFields(
-                      (field, value) -> {
-                        Assertions.assertThat(field).isNotNull();
-                        Assertions.assertThat(value).isNotNull();
-                        fields.add(field);
-                      });
-                  Assertions.assertThat(fields).containsOnly("id", "field");
+            documents.forEachOrdered(doc -> {
+              HashSet<String> fields = new HashSet<>();
+              doc.visitFields((field, value) -> {
+                Assertions.assertThat(field).isNotNull();
+                Assertions.assertThat(value).isNotNull();
+                fields.add(field);
+              });
+              Assertions.assertThat(fields).containsOnly("id", "field");
 
-                  root.addDocument(doc);
-                });
+              root.addDocument(doc);
+            });
 
             return Collections.singletonList(root);
           }
@@ -90,9 +88,8 @@ public class ClusteringAlgorithmTest extends TestBase {
     Assertions.assertThat(cluster).hasSize(1);
     Assertions.assertThat(cluster.get(0).getDocuments()).containsExactlyElementsOf(input);
     Assertions.assertThat(input.stream())
-        .allSatisfy(
-            (doc) -> {
-              Assertions.assertThat(doc.field).isNull();
-            });
+        .allSatisfy(doc -> {
+          Assertions.assertThat(doc.field).isNull();
+        });
   }
 }

@@ -74,7 +74,7 @@ abstract class OptionImpl<T> implements Doclet.Option {
   public static SingleArgumentOption<Path> pathOption(
       String description, List<String> optionNames) {
     return new SingleArgumentOption<>(
-        description, optionNames, "<path>", (value) -> Paths.get(value));
+        description, optionNames, "<path>", value -> Paths.get(value));
   }
 
   @Override

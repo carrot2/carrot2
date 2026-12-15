@@ -39,7 +39,7 @@ public class DummyAlgorithmProvider implements ClusteringAlgorithmProvider {
 
     {
       ClusteringAlgorithmUtilities.registerDictionaries(
-          attributes, () -> dictionaries, (v) -> dictionaries = v);
+          attributes, () -> dictionaries, v -> dictionaries = v);
     }
 
     @Override
@@ -59,7 +59,7 @@ public class DummyAlgorithmProvider implements ClusteringAlgorithmProvider {
 
       List<Cluster<T>> clusters = new ArrayList<>();
       Consumer<Cluster<T>> addToClusters =
-          (c) -> {
+          c -> {
             if (c.getDocuments().size() > 0 && c.getLabels().stream().allMatch(labelFilter)) {
               clusters.add(c);
             }

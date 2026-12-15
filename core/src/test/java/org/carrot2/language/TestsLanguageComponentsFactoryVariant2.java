@@ -21,15 +21,15 @@ public class TestsLanguageComponentsFactoryVariant2 extends SingleLanguageCompon
 
     registerResourceless(Stemmer.class, this::createStemmer);
     registerResourceless(Tokenizer.class, ExtendedWhitespaceTokenizer::new);
-    StopwordFilter wordFilter = (word) -> !word.toString().contains("stop");
+    StopwordFilter wordFilter = word -> !word.toString().contains("stop");
     registerResourceless(StopwordFilter.class, () -> wordFilter);
-    LabelFilter labelFilter = (label) -> !label.toString().startsWith("stoplabel");
+    LabelFilter labelFilter = label -> !label.toString().startsWith("stoplabel");
     registerResourceless(LabelFilter.class, () -> labelFilter);
     registerResourceless(LabelFormatter.class, () -> new LabelFormatterImpl(" "));
   }
 
   private Stemmer createStemmer() {
-    return (word) -> {
+    return word -> {
       if (word.length() > 2) {
         return word.subSequence(0, word.length() - 2);
       } else {

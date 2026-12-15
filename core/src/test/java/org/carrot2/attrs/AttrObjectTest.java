@@ -90,17 +90,17 @@ public class AttrObjectTest extends TestBase {
         attributes.register(
             "nullValue",
             AttrObject.builder(Interface.class)
-                .getset(() -> nullValue, (v) -> nullValue = v)
+                .getset(() -> nullValue, v -> nullValue = v)
                 .defaultValue(() -> null));
         attributes.register(
             "defValue",
             AttrObject.builder(Interface.class)
-                .getset(() -> defValue, (v) -> defValue = v)
+                .getset(() -> defValue, v -> defValue = v)
                 .defaultValue(() -> new InterfaceImpl1()));
         attributes.register(
             "otherValue",
             AttrObject.builder(Interface.class)
-                .getset(() -> otherValue, (v) -> otherValue = v)
+                .getset(() -> otherValue, v -> otherValue = v)
                 .defaultValue(() -> null));
       }
     }
@@ -153,17 +153,17 @@ public class AttrObjectTest extends TestBase {
         attributes.register(
             "sameClass",
             AttrObject.builder(InterfaceImpl2.class)
-                .getset(() -> sameClass, (v) -> sameClass = v)
+                .getset(() -> sameClass, v -> sameClass = v)
                 .defaultValue(() -> new InterfaceImpl2()));
         attributes.register(
             "subClass",
             AttrObject.builder(InterfaceImpl2.class)
-                .getset(() -> subClass, (v) -> subClass = v)
+                .getset(() -> subClass, v -> subClass = v)
                 .defaultValue(() -> new InterfaceImpl3()));
         attributes.register(
             "nullDefault",
             AttrObject.builder(InterfaceImpl2.class)
-                .getset(() -> nullDefault, (v) -> nullDefault = v)
+                .getset(() -> nullDefault, v -> nullDefault = v)
                 .defaultValue(() -> null));
       }
     }

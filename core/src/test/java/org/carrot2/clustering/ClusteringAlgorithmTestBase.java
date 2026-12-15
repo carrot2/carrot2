@@ -130,12 +130,11 @@ public abstract class ClusteringAlgorithmTestBase<E extends ClusteringAlgorithm 
 
                 List<T> entries = attr.get();
                 if (entries != null) {
-                  entries.forEach(
-                      v -> {
-                        path.addLast(key);
-                        v.accept(this);
-                        path.removeLast();
-                      });
+                  entries.forEach(v -> {
+                    path.addLast(key);
+                    v.accept(this);
+                    path.removeLast();
+                  });
                 }
               }
 
@@ -161,12 +160,11 @@ public abstract class ClusteringAlgorithmTestBase<E extends ClusteringAlgorithm 
   public void testDocumentsWithoutContent() {
     List<Document> documents =
         IntStream.range(0, randomIntBetween(1, 100))
-            .mapToObj(
-                i ->
-                    (Document)
-                        fieldConsumer -> {
-                          // No fields.
-                        })
+            .mapToObj(i ->
+                (Document)
+                    fieldConsumer -> {
+                      // No fields.
+                    })
             .collect(Collectors.toList());
 
     final List<Cluster<Document>> clusters =
@@ -217,20 +215,19 @@ public abstract class ClusteringAlgorithmTestBase<E extends ClusteringAlgorithm 
     List<Callable<List<Cluster<Document>>>> callables = new ArrayList<>();
     for (int i = 0; i < numberOfThreads * queriesPerThread; i++) {
       final int dataSetIndex = i;
-      callables.add(
-          () -> {
-            long s = System.currentTimeMillis();
-            try {
-              return algorithm().cluster(documents.stream(), testLanguageModel());
-            } finally {
-              System.out.println(
-                  String.format(
-                      Locale.ROOT,
-                      "Done %s, %.2f sec. ",
-                      dataSetIndex,
-                      (System.currentTimeMillis() - s) / 1000d));
-            }
-          });
+      callables.add(() -> {
+        long s = System.currentTimeMillis();
+        try {
+          return algorithm().cluster(documents.stream(), testLanguageModel());
+        } finally {
+          System.out.println(
+              String.format(
+                  Locale.ROOT,
+                  "Done %s, %.2f sec. ",
+                  dataSetIndex,
+                  (System.currentTimeMillis() - s) / 1000d));
+        }
+      });
     }
 
     try {
@@ -266,22 +263,21 @@ public abstract class ClusteringAlgorithmTestBase<E extends ClusteringAlgorithm 
     List<Callable<List<Cluster<Document>>>> callables = new ArrayList<>();
     for (int i = 0; i < numberOfThreads * queriesPerThread; i++) {
       final int dataSetIndex = i;
-      callables.add(
-          () -> {
-            long s = System.currentTimeMillis();
-            try {
-              ArrayList<Document> cloned = new ArrayList<>(documents);
-              Collections.shuffle(cloned);
-              return algorithm().cluster(cloned.stream(), testLanguageModel());
-            } finally {
-              System.out.println(
-                  String.format(
-                      Locale.ROOT,
-                      "Done %s, %.2f sec. ",
-                      dataSetIndex,
-                      (System.currentTimeMillis() - s) / 1000d));
-            }
-          });
+      callables.add(() -> {
+        long s = System.currentTimeMillis();
+        try {
+          ArrayList<Document> cloned = new ArrayList<>(documents);
+          Collections.shuffle(cloned);
+          return algorithm().cluster(cloned.stream(), testLanguageModel());
+        } finally {
+          System.out.println(
+              String.format(
+                  Locale.ROOT,
+                  "Done %s, %.2f sec. ",
+                  dataSetIndex,
+                  (System.currentTimeMillis() - s) / 1000d));
+        }
+      });
     }
 
     try {
@@ -302,11 +298,10 @@ public abstract class ClusteringAlgorithmTestBase<E extends ClusteringAlgorithm 
   }
 
   private void orderDocsByHash(List<Cluster<Document>> clusters) {
-    clusters.forEach(
-        c -> {
-          c.getDocuments().sort(Comparator.comparingInt(Object::hashCode));
-          orderDocsByHash(c.getClusters());
-        });
+    clusters.forEach(c -> {
+      c.getDocuments().sort(Comparator.comparingInt(Object::hashCode));
+      orderDocsByHash(c.getClusters());
+    });
   }
 
   protected static Stream<String> clusterLabels(List<Cluster<Document>> clusters) {

@@ -32,7 +32,7 @@ public class DistributionScriptsWorkingIT extends DistributionTestBase {
     execute(
         task,
         ExitCodes.SUCCESS,
-        (output) ->
+        output ->
             Assertions.assertThat(output.split("\n"))
                 .allSatisfy(
                     line -> Assertions.assertThat(line).contains("Document Clustering Server")));

@@ -80,51 +80,48 @@ final class InputTokenizer {
     ArrayList<FieldValue> fields = new ArrayList<>();
 
     IntCursor docCount = new IntCursor();
-    docStream.forEachOrdered(
-        (doc) -> {
-          int documentIndex = docCount.value;
-          if (documentIndex > 0) {
-            addDocumentSeparator();
-          }
+    docStream.forEachOrdered(doc -> {
+      int documentIndex = docCount.value;
+      if (documentIndex > 0) {
+        addDocumentSeparator();
+      }
 
-          fields.clear();
-          doc.visitFields(
-              (fieldName, fieldValue) -> {
-                if (!StringUtils.isNullOrEmpty(fieldValue)) {
-                  fields.add(new FieldValue(fieldName, fieldValue));
-                }
-              });
+      fields.clear();
+      doc.visitFields((fieldName, fieldValue) -> {
+        if (!StringUtils.isNullOrEmpty(fieldValue)) {
+          fields.add(new FieldValue(fieldName, fieldValue));
+        }
+      });
 
-          boolean hadTokens = false;
-          for (FieldValue fv : fields) {
-            final int fieldIndex =
-                fieldIndexes.computeIfAbsent(fv.field, (k) -> fieldIndexes.size());
-            if (fieldIndex > Byte.MAX_VALUE) {
-              throw new RuntimeException("Too many fields (>" + fieldIndex + ")");
+      boolean hadTokens = false;
+      for (FieldValue fv : fields) {
+        final int fieldIndex = fieldIndexes.computeIfAbsent(fv.field, k -> fieldIndexes.size());
+        if (fieldIndex > Byte.MAX_VALUE) {
+          throw new RuntimeException("Too many fields (>" + fieldIndex + ")");
+        }
+        final String fieldValue = fv.value;
+
+        if (!StringUtils.isNullOrEmpty(fieldValue)) {
+          try {
+            short tokenType;
+
+            ts.reset(new StringReader(fieldValue));
+            if ((tokenType = ts.nextToken()) != Tokenizer.TT_EOF) {
+              if (hadTokens) addFieldSeparator(documentIndex);
+              do {
+                ts.setTermBuffer(wrapper);
+                add(documentIndex, (byte) fieldIndex, context.intern(wrapper), tokenType);
+              } while ((tokenType = ts.nextToken()) != Tokenizer.TT_EOF);
+              hadTokens = true;
             }
-            final String fieldValue = fv.value;
-
-            if (!StringUtils.isNullOrEmpty(fieldValue)) {
-              try {
-                short tokenType;
-
-                ts.reset(new StringReader(fieldValue));
-                if ((tokenType = ts.nextToken()) != Tokenizer.TT_EOF) {
-                  if (hadTokens) addFieldSeparator(documentIndex);
-                  do {
-                    ts.setTermBuffer(wrapper);
-                    add(documentIndex, (byte) fieldIndex, context.intern(wrapper), tokenType);
-                  } while ((tokenType = ts.nextToken()) != Tokenizer.TT_EOF);
-                  hadTokens = true;
-                }
-              } catch (IOException e) {
-                throw new RuntimeException(e);
-              }
-            }
+          } catch (IOException e) {
+            throw new RuntimeException(e);
           }
+        }
+      }
 
-          docCount.value++;
-        });
+      docCount.value++;
+    });
 
     addTerminator();
 

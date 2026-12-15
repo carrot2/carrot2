@@ -125,7 +125,7 @@ public class BisectingKMeansClusteringAlgorithm extends AttrComposite
         "matrixBuilder",
         AttrObject.builder(TermDocumentMatrixBuilder.class)
             .label("Term-document matrix builder")
-            .getset(() -> matrixBuilder, (v) -> matrixBuilder = v)
+            .getset(() -> matrixBuilder, v -> matrixBuilder = v)
             .defaultValue(TermDocumentMatrixBuilder::new));
   }
 
@@ -137,7 +137,7 @@ public class BisectingKMeansClusteringAlgorithm extends AttrComposite
         "matrixReducer",
         AttrObject.builder(TermDocumentMatrixReducer.class)
             .label("Term-document matrix reducer")
-            .getset(() -> matrixReducer, (v) -> matrixReducer = v)
+            .getset(() -> matrixReducer, v -> matrixReducer = v)
             .defaultValue(TermDocumentMatrixReducer::new));
   }
 
@@ -149,7 +149,7 @@ public class BisectingKMeansClusteringAlgorithm extends AttrComposite
         "preprocessing",
         AttrObject.builder(BasicPreprocessingPipeline.class)
             .label("Input preprocessing components")
-            .getset(() -> preprocessing, (v) -> preprocessing = v)
+            .getset(() -> preprocessing, v -> preprocessing = v)
             .defaultValue(BasicPreprocessingPipeline::new));
   }
 
@@ -162,7 +162,7 @@ public class BisectingKMeansClusteringAlgorithm extends AttrComposite
 
   {
     ClusteringAlgorithmUtilities.registerDictionaries(
-        attributes, () -> dictionaries, (v) -> dictionaries = v);
+        attributes, () -> dictionaries, v -> dictionaries = v);
   }
 
   @Override

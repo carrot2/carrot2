@@ -13,10 +13,8 @@ log4j = "2.26.1"
 lucene = "10.6.0"
 # @keep This is the minimum required Java version.
 minJava = "21"
-# @keep This is GJF version for spotless/ tidy.
-googleJavaFormat = "1.33.0"
-# @keep spotless formatting of groovy/gradle files
-greclipse = "4.26"
+# @keep This is the google-java-format version used by tidy/ check.
+googleJavaFormat = "2.0.0"
 proguard = "7.10.0"
 
 [libraries]
@@ -62,4 +60,4 @@ proguard-gradle = { module = "com.guardsquare:proguard-gradle", version.ref = "p
 
 [plugins]
 node-gradle = "com.github.node-gradle.node:7.1.0"
-buildinfra = "com.carrotsearch.gradle.buildinfra:0.0.27"
+buildinfra = "com.carrotsearch.gradle.buildinfra:0.0.29"

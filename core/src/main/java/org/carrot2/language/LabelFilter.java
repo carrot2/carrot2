@@ -33,6 +33,6 @@ public interface LabelFilter extends Predicate<CharSequence> {
   @Override
   default LabelFilter and(Predicate<? super CharSequence> other) {
     Objects.requireNonNull(other);
-    return (t) -> test(t) && other.test(t);
+    return t -> test(t) && other.test(t);
   }
 }

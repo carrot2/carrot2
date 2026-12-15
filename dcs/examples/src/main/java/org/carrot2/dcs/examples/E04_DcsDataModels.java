@@ -48,12 +48,11 @@ public class E04_DcsDataModels extends CommandScaffold {
     request.parameters = Attrs.extract(algorithm);
     request.documents =
         Stream.of("foo bar", "bar", "baz")
-            .map(
-                value -> {
-                  ClusterRequest.Document doc = new ClusterRequest.Document();
-                  doc.setField("field", value);
-                  return doc;
-                })
+            .map(value -> {
+              ClusterRequest.Document doc = new ClusterRequest.Document();
+              doc.setField("field", value);
+              return doc;
+            })
             .collect(Collectors.toList());
     // fragment-end{build-request}
 

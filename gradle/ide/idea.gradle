@@ -1,9 +1,8 @@
-
 // Try to detect IntelliJ model loader early.
 rootProject.ext {
   isIdea = System.getProperty("idea.active") != null ||
-  gradle.startParameter.taskNames.contains('idea') ||
-  gradle.startParameter.taskNames.contains('cleanIdea')
+    gradle.startParameter.taskNames.contains('idea') ||
+    gradle.startParameter.taskNames.contains('cleanIdea')
 
   if (isIdea) {
     logger.lifecycle("IntelliJ Idea IDE detected.")
@@ -28,8 +27,8 @@ allprojects {
 // The exception is when we're launching something - then it's very likely
 // we'll need to build packages from scratch.
 if (rootProject.isIdea && !rootProject.properties.keySet().any {
-      it.startsWith("intellij.launch")
-    }) {
+  it.startsWith("intellij.launch")
+}) {
   gradle.taskGraph.whenReady { taskGraph ->
     def tasks = taskGraph.getAllTasks()
 

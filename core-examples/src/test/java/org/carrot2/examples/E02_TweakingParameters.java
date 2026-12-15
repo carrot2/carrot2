@@ -83,13 +83,12 @@ public class E02_TweakingParameters {
             new LingoClusteringAlgorithm(),
             new STCClusteringAlgorithm(),
             new BisectingKMeansClusteringAlgorithm())
-        .forEachOrdered(
-            algorithm -> {
-              System.out.printf(
-                  Locale.ROOT,
-                  "\n# Attributes of %s\n%s",
-                  algorithm.getClass().getSimpleName(),
-                  Attrs.toJson(algorithm, AliasMapper.SPI_DEFAULTS));
-            });
+        .forEachOrdered(algorithm -> {
+          System.out.printf(
+              Locale.ROOT,
+              "\n# Attributes of %s\n%s",
+              algorithm.getClass().getSimpleName(),
+              Attrs.toJson(algorithm, AliasMapper.SPI_DEFAULTS));
+        });
   }
 }

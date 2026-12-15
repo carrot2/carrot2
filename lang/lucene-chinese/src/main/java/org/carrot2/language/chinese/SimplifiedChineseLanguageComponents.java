@@ -28,7 +28,7 @@ public class SimplifiedChineseLanguageComponents extends SingleLanguageComponent
 
   public SimplifiedChineseLanguageComponents() {
     super("Carrot2 (Simplified Chinese via Apache Lucene components)", NAME);
-    registerResourceless(Stemmer.class, () -> (word) -> null);
+    registerResourceless(Stemmer.class, () -> word -> null);
     registerResourceless(Tokenizer.class, ChineseTokenizerAdapter::new);
     registerResourceless(LabelFormatter.class, () -> new LabelFormatterImpl(""));
     registerDefaultLexicalData();

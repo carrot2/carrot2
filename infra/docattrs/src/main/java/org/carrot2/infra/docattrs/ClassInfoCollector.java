@@ -25,7 +25,7 @@ public class ClassInfoCollector {
   public ClassInfo collect(AcceptingVisitor c) {
     return collected.computeIfAbsent(
         c.getClass(),
-        (key) -> {
+        key -> {
           final ClassInfo ci = new ClassInfo();
           ci.clazz = c.getClass();
           ci.name = aliasMapper.toName(c);

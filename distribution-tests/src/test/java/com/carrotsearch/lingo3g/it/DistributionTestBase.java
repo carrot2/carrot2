@@ -162,7 +162,7 @@ public abstract class DistributionTestBase extends TestBase {
               Path distributionUnpackPath =
                   RandomizedTest.randomFrom(
                           Arrays.<Function<Path, Path>>asList(
-                              (path) -> path.resolve("New Folder (2)"), (path) -> path))
+                              path -> path.resolve("New Folder (2)"), path -> path))
                       .apply(newTempDir(LifecycleScope.SUITE).toAbsolutePath().normalize());
 
               restoreDistributionRule =

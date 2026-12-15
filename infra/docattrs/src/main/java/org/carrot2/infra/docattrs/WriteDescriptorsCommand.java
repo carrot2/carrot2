@@ -86,11 +86,10 @@ public class WriteDescriptorsCommand extends Command<ExitCode> {
       AliasMapper mapper = factory.mapper();
       mapper
           .aliases()
-          .forEach(
-              (key, alias) -> {
-                Object value = mapper.fromName(key);
-                aliasedTypes.put(key, value);
-              });
+          .forEach((key, alias) -> {
+            Object value = mapper.fromName(key);
+            aliasedTypes.put(key, value);
+          });
     }
 
     // For each algorithm, collect class info and emit the descriptor.
@@ -152,27 +151,26 @@ public class WriteDescriptorsCommand extends Command<ExitCode> {
       }
 
       ci.javadoc = docs.javadoc;
-      ci.attributes.forEach(
-          (attr, attrInfo) -> {
-            // Scan for field in this or superclasses.
-            FieldDocs fieldDocs = scanForAttrField(attr, classDocLookup, ci);
-            if (fieldDocs == null) {
-              Loggers.CONSOLE.warn(
-                  // throw new ReportCommandException(
-                  String.format(
-                      Locale.ROOT,
-                      "Attribute '%s' has no corresponding field in type: %s",
-                      attr,
-                      ci.type),
-                  ExitCodes.ERROR_UNKNOWN);
-            } else {
-              attrInfo.javadoc = fieldDocs.javadoc;
-            }
+      ci.attributes.forEach((attr, attrInfo) -> {
+        // Scan for field in this or superclasses.
+        FieldDocs fieldDocs = scanForAttrField(attr, classDocLookup, ci);
+        if (fieldDocs == null) {
+          Loggers.CONSOLE.warn(
+              // throw new ReportCommandException(
+              String.format(
+                  Locale.ROOT,
+                  "Attribute '%s' has no corresponding field in type: %s",
+                  attr,
+                  ci.type),
+              ExitCodes.ERROR_UNKNOWN);
+        } else {
+          attrInfo.javadoc = fieldDocs.javadoc;
+        }
 
-            if (attrInfo.implementations != null) {
-              queue.addAll(attrInfo.implementations.values());
-            }
-          });
+        if (attrInfo.implementations != null) {
+          queue.addAll(attrInfo.implementations.values());
+        }
+      });
     }
   }
 
@@ -201,28 +199,25 @@ public class WriteDescriptorsCommand extends Command<ExitCode> {
   }
 
   private void expandPaths(ClassInfo ci, String id, String pathJava, String pathRest) {
-    ci.attributes.forEach(
-        (key, attr) -> {
-          attr.id = id.isEmpty() ? key : id + "." + key;
-          attr.pathJava = pathJava + "." + key;
-          attr.pathRest = pathRest.isEmpty() ? key : pathRest + "." + key;
-          if (attr.implementations != null) {
-            attr.implementations.forEach(
-                (alias, impl) -> {
-                  String newId;
-                  String pathJavaWithCast;
-                  if (!Objects.equals(impl.type, attr.type)) {
-                    pathJavaWithCast =
-                        String.format(Locale.ROOT, "((%s) %s)", impl.type, attr.pathJava);
-                    newId = attr.id + "::" + impl.name;
-                  } else {
-                    pathJavaWithCast = attr.pathJava;
-                    newId = attr.id;
-                  }
-                  expandPaths(impl, newId, pathJavaWithCast, attr.pathRest);
-                });
+    ci.attributes.forEach((key, attr) -> {
+      attr.id = id.isEmpty() ? key : id + "." + key;
+      attr.pathJava = pathJava + "." + key;
+      attr.pathRest = pathRest.isEmpty() ? key : pathRest + "." + key;
+      if (attr.implementations != null) {
+        attr.implementations.forEach((alias, impl) -> {
+          String newId;
+          String pathJavaWithCast;
+          if (!Objects.equals(impl.type, attr.type)) {
+            pathJavaWithCast = String.format(Locale.ROOT, "((%s) %s)", impl.type, attr.pathJava);
+            newId = attr.id + "::" + impl.name;
+          } else {
+            pathJavaWithCast = attr.pathJava;
+            newId = attr.id;
           }
+          expandPaths(impl, newId, pathJavaWithCast, attr.pathRest);
         });
+      }
+    });
   }
 
   private void expandImplementations(ClassInfo ci, Map<String, Object> aliasedTypes) {
@@ -233,12 +228,11 @@ public class WriteDescriptorsCommand extends Command<ExitCode> {
         Class<?> attrInterface = ((AttrObject<?>) attr.attr).getInterfaceClass();
         aliasedTypes.entrySet().stream()
             .filter(e -> attrInterface.isAssignableFrom(e.getValue().getClass()))
-            .forEach(
-                e -> {
-                  ClassInfo nested =
-                      new ClassInfoCollector(aliasMapper).collect((AcceptingVisitor) e.getValue());
-                  attr.implementations.put(e.getKey(), nested);
-                });
+            .forEach(e -> {
+              ClassInfo nested =
+                  new ClassInfoCollector(aliasMapper).collect((AcceptingVisitor) e.getValue());
+              attr.implementations.put(e.getKey(), nested);
+            });
 
         if (attr.implementations.isEmpty()) {
           throw new RuntimeException("No implementations for attribute: " + attr.type);

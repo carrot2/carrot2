@@ -47,13 +47,12 @@ public class SharedInfrastructure {
             .thenComparing(Comparator.nullsFirst(Comparator.comparing(data -> data.label)));
 
     return clusters.stream()
-        .map(
-            cluster -> {
-              int docCount = recursiveDocumentCount(cluster);
-              double score =
-                  Math.pow(docCount, 1d - scoreWeight) * Math.pow(cluster.getScore(), scoreWeight);
-              return new ClusterData<T>(cluster, score, docCount);
-            })
+        .map(cluster -> {
+          int docCount = recursiveDocumentCount(cluster);
+          double score =
+              Math.pow(docCount, 1d - scoreWeight) * Math.pow(cluster.getScore(), scoreWeight);
+          return new ClusterData<T>(cluster, score, docCount);
+        })
         .sorted(comparator)
         .map(data -> data.cluster)
         .collect(Collectors.toList());
@@ -67,11 +66,10 @@ public class SharedInfrastructure {
             .thenComparing(Comparator.nullsFirst(Comparator.comparing(data -> data.label)));
 
     return clusters.stream()
-        .map(
-            cluster -> {
-              int docCount = recursiveDocumentCount(cluster);
-              return new ClusterData<T>(cluster, 0, docCount);
-            })
+        .map(cluster -> {
+          int docCount = recursiveDocumentCount(cluster);
+          return new ClusterData<T>(cluster, 0, docCount);
+        })
         .sorted(comparator)
         .map(data -> data.cluster)
         .collect(Collectors.toList());

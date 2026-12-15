@@ -38,7 +38,7 @@ public class AttrEnum<T extends Enum<T>> extends Attr<T> {
     public Builder(Class<T> clazz) {
       this.clazz = clazz;
 
-      addConstraint(Constraint.named("value in " + EnumSet.allOf(clazz), (v) -> {}));
+      addConstraint(Constraint.named("value in " + EnumSet.allOf(clazz), v -> {}));
     }
 
     public Builder<T> label(String label) {

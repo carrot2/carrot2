@@ -79,7 +79,7 @@ public class ClusterBuilder extends AttrComposite {
         "labelAssigner",
         AttrObject.builder(LabelAssigner.class)
             .label("Cluster label assignment method")
-            .getset(() -> labelAssigner, (v) -> labelAssigner = v)
+            .getset(() -> labelAssigner, v -> labelAssigner = v)
             .defaultValue(UniqueLabelAssigner::new));
   }
 

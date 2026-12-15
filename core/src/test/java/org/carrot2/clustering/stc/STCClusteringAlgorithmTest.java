@@ -119,18 +119,17 @@ public class STCClusteringAlgorithmTest
 
     Stream<TestDocument> docStream =
         elementStream(root, "document")
-            .map(
-                docElement -> {
-                  String title =
-                      elementStream(docElement, "title")
-                          .map(e -> e.getTextContent())
-                          .collect(Collectors.joining(" . "));
-                  String snippet =
-                      elementStream(docElement, "snippet")
-                          .map(e -> e.getTextContent())
-                          .collect(Collectors.joining(" . "));
-                  return new TestDocument(title, snippet);
-                });
+            .map(docElement -> {
+              String title =
+                  elementStream(docElement, "title")
+                      .map(e -> e.getTextContent())
+                      .collect(Collectors.joining(" . "));
+              String snippet =
+                  elementStream(docElement, "snippet")
+                      .map(e -> e.getTextContent())
+                      .collect(Collectors.joining(" . "));
+              return new TestDocument(title, snippet);
+            });
 
     STCClusteringAlgorithm algorithm = algorithm();
     algorithm.maxClusters.set(30);

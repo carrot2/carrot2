@@ -67,21 +67,19 @@ public class E03_Languages {
     Map<String, List<LanguageComponentsProvider>> langToProviders = new TreeMap<>();
     for (LanguageComponentsProvider prov : providers) {
       for (String lang : prov.languages()) {
-        langToProviders.computeIfAbsent(lang, (k) -> new ArrayList<>()).add(prov);
+        langToProviders.computeIfAbsent(lang, k -> new ArrayList<>()).add(prov);
       }
     }
 
-    langToProviders.forEach(
-        (language, provList) -> {
-          System.out.println("  > " + language);
-          provList.forEach(
-              provider -> {
-                System.out.println("    [Provider: " + provider.name() + "]");
-                for (Class<?> componentClass : provider.componentTypes()) {
-                  System.out.println("      Component: " + componentClass.getName());
-                }
-              });
-        });
+    langToProviders.forEach((language, provList) -> {
+      System.out.println("  > " + language);
+      provList.forEach(provider -> {
+        System.out.println("    [Provider: " + provider.name() + "]");
+        for (Class<?> componentClass : provider.componentTypes()) {
+          System.out.println("      Component: " + componentClass.getName());
+        }
+      });
+    });
     // fragment-end{component-enumeration}
   }
 
@@ -157,20 +155,20 @@ public class E03_Languages {
 
     // fragment-start{custom-stemmer}
     Supplier<Stemmer> stemmerSupplier;
-    stemmerSupplier = () -> (word) -> word.toString().toLowerCase(Locale.ROOT);
+    stemmerSupplier = () -> word -> word.toString().toLowerCase(Locale.ROOT);
     // fragment-end{custom-stemmer}
 
     // fragment-start{custom-lexical-data}
     // Ignore words from the list and anything shorter than 4 characters.
     final Set<String> ignored = new HashSet<>(Arrays.asList("from", "what"));
     final StopwordFilter wordFilter =
-        (word) -> {
+        word -> {
           // Ignore any word shorter than 4 characters or on the explicit exclusion list.
           return word.length() >= 4 && !ignored.contains(word.toString());
         };
 
     final LabelFilter labelFilter =
-        (label) -> {
+        label -> {
           // Ignore any label that has a substring 'data' in it.
           return !label.toString().toLowerCase(Locale.ROOT).contains("data");
         };
@@ -205,17 +203,17 @@ public class E03_Languages {
 
     suppliers.put(
         Stemmer.class,
-        (Supplier<Stemmer>) () -> ((word) -> word.toString().toLowerCase(Locale.ROOT)));
+        (Supplier<Stemmer>) () -> (word -> word.toString().toLowerCase(Locale.ROOT)));
 
     final Set<String> ignored = new HashSet<>(Arrays.asList("from", "what"));
     final StopwordFilter wordFilter =
-        (word) -> {
+        word -> {
           return word.length() > 3 && !ignored.contains(word.toString());
         };
     suppliers.put(StopwordFilter.class, () -> wordFilter);
 
     final LabelFilter labelFilter =
-        (label) -> {
+        label -> {
           // Ignore any label that has a substring 'data' in it.
           return !label.toString().toLowerCase(Locale.ROOT).contains("data");
         };

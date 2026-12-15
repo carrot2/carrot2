@@ -45,24 +45,22 @@ public class DcsServiceSaturationTest extends AbstractDistributionTest {
         CountDownLatch startLatch = new CountDownLatch(1);
         List<Future<HttpResponse>> futures =
             IntStream.range(0, connections)
-                .mapToObj(
-                    idx ->
-                        executorService.submit(
-                            () -> {
-                              startLatch.await();
-                              HttpResponse response =
-                                  HttpRequest.builder()
-                                      .queryParam("sleep", "" + TimeUnit.SECONDS.toMillis(2))
-                                      .sendGet(service.getAddress().resolve("/service/test"));
+                .mapToObj(idx ->
+                    executorService.submit(() -> {
+                      startLatch.await();
+                      HttpResponse response =
+                          HttpRequest.builder()
+                              .queryParam("sleep", "" + TimeUnit.SECONDS.toMillis(2))
+                              .sendGet(service.getAddress().resolve("/service/test"));
 
-                              System.out.println(
-                                  idx
-                                      + ": "
-                                      + response.getStatusCode()
-                                      + " "
-                                      + response.bodyAsUtf8().trim());
-                              return response;
-                            }))
+                      System.out.println(
+                          idx
+                              + ": "
+                              + response.getStatusCode()
+                              + " "
+                              + response.bodyAsUtf8().trim());
+                      return response;
+                    }))
                 .collect(Collectors.toList());
         startLatch.countDown();
         for (Future<HttpResponse> future : futures) {

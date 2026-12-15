@@ -19,10 +19,10 @@ public class TestsLanguageComponentsFactoryVariant1 extends SingleLanguageCompon
   public TestsLanguageComponentsFactoryVariant1() {
     super("test provider: " + NAME, NAME);
 
-    registerResourceless(Stemmer.class, () -> (word) -> null);
+    registerResourceless(Stemmer.class, () -> word -> null);
     registerResourceless(Tokenizer.class, ExtendedWhitespaceTokenizer::new);
-    registerResourceless(StopwordFilter.class, () -> (word) -> true);
-    registerResourceless(LabelFilter.class, () -> (label) -> true);
+    registerResourceless(StopwordFilter.class, () -> word -> true);
+    registerResourceless(LabelFilter.class, () -> label -> true);
     registerResourceless(LabelFormatter.class, () -> new LabelFormatterImpl(" "));
   }
 

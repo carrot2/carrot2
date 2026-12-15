@@ -87,7 +87,7 @@ public class LingoClusteringAlgorithm extends AttrComposite implements Clusterin
         "preprocessing",
         AttrObject.builder(CompletePreprocessingPipeline.class)
             .label("Input preprocessing components")
-            .getset(() -> preprocessing, (v) -> preprocessing = v)
+            .getset(() -> preprocessing, v -> preprocessing = v)
             .defaultValue(CompletePreprocessingPipeline::new));
   }
 
@@ -99,7 +99,7 @@ public class LingoClusteringAlgorithm extends AttrComposite implements Clusterin
         "matrixBuilder",
         AttrObject.builder(TermDocumentMatrixBuilder.class)
             .label("Term-document matrix builder")
-            .getset(() -> matrixBuilder, (v) -> matrixBuilder = v)
+            .getset(() -> matrixBuilder, v -> matrixBuilder = v)
             .defaultValue(TermDocumentMatrixBuilder::new));
   }
 
@@ -111,7 +111,7 @@ public class LingoClusteringAlgorithm extends AttrComposite implements Clusterin
         "matrixReducer",
         AttrObject.builder(TermDocumentMatrixReducer.class)
             .label("Term-document matrix reducer")
-            .getset(() -> matrixReducer, (v) -> matrixReducer = v)
+            .getset(() -> matrixReducer, v -> matrixReducer = v)
             .defaultValue(TermDocumentMatrixReducer::new));
   }
 
@@ -123,7 +123,7 @@ public class LingoClusteringAlgorithm extends AttrComposite implements Clusterin
         "clusterBuilder",
         AttrObject.builder(ClusterBuilder.class)
             .label("Cluster label supplier")
-            .getset(() -> clusterBuilder, (v) -> clusterBuilder = v)
+            .getset(() -> clusterBuilder, v -> clusterBuilder = v)
             .defaultValue(ClusterBuilder::new));
   }
 
@@ -136,7 +136,7 @@ public class LingoClusteringAlgorithm extends AttrComposite implements Clusterin
 
   {
     ClusteringAlgorithmUtilities.registerDictionaries(
-        attributes, () -> dictionaries, (v) -> dictionaries = v);
+        attributes, () -> dictionaries, v -> dictionaries = v);
   }
 
   /**

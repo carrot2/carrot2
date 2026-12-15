@@ -93,7 +93,7 @@ public class TermDocumentMatrixBuilder extends AttrComposite {
         "termWeighting",
         AttrObject.builder(TermWeighting.class)
             .label("Term weighting for term-document matrix")
-            .getset(() -> termWeighting, (v) -> termWeighting = v)
+            .getset(() -> termWeighting, v -> termWeighting = v)
             .defaultValue(LogTfIdfTermWeighting::new));
   }
 

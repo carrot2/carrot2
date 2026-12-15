@@ -66,7 +66,7 @@ public class BasicIT extends DistributionTestBase {
     Path base = getDistributionBasePath();
 
     var libJars = collectJars(base.resolve("dcs"));
-    libJars.values().forEach((locations) -> assertThat(locations).hasSize(1));
+    libJars.values().forEach(locations -> assertThat(locations).hasSize(1));
 
     Assertions.assertThat(collectJars(base.resolve("examples")))
         .containsOnlyKeys("gradle-wrapper.jar");
@@ -97,17 +97,16 @@ public class BasicIT extends DistributionTestBase {
     Pattern licenseFileName = Pattern.compile("(?<prefix>.+?)-LICENSE-(?<type>.+?)\\.txt");
     Map<String, List<Path>> prefixToLicense = new HashMap<>();
     try (Stream<Path> walk = Files.walk(base)) {
-      walk.forEach(
-          (path) -> {
-            String name = path.getFileName().toString();
-            Matcher matcher = licenseFileName.matcher(name);
-            if (matcher.matches()) {
-              String prefix = matcher.group("prefix");
-              assertThat(prefix).isNotNull();
-              assertThat(PERMITTED_LICENSES).contains(matcher.group("type"));
-              prefixToLicense.computeIfAbsent(prefix, (k) -> new ArrayList<>()).add(path);
-            }
-          });
+      walk.forEach(path -> {
+        String name = path.getFileName().toString();
+        Matcher matcher = licenseFileName.matcher(name);
+        if (matcher.matches()) {
+          String prefix = matcher.group("prefix");
+          assertThat(prefix).isNotNull();
+          assertThat(PERMITTED_LICENSES).contains(matcher.group("type"));
+          prefixToLicense.computeIfAbsent(prefix, k -> new ArrayList<>()).add(path);
+        }
+      });
     }
 
     // Now scan all JARs and check that they have an exactly one
@@ -115,32 +114,31 @@ public class BasicIT extends DistributionTestBase {
     try (Stream<Path> walk = Files.walk(base)) {
       Set<Path> appliedLicenses = new HashSet<>();
       walk.filter(
-              (p) -> {
+              p -> {
                 String fileName = p.getFileName().toString().toLowerCase(Locale.ROOT);
                 return fileName.endsWith(".jar")
                     && !fileName.equals("gradle-wrapper.jar")
                     && !fileName.startsWith("dcs-launcher-")
                     && !fileName.startsWith("carrot2-");
               })
-          .forEach(
-              (p) -> {
-                String fileName = p.getFileName().toString();
-                List<Path> licenseCandidates =
-                    prefixToLicense.entrySet().stream()
-                        .filter((e) -> fileName.startsWith(e.getKey()))
-                        .flatMap((e) -> e.getValue().stream().filter(path -> areSiblings(path, p)))
-                        .collect(Collectors.toList());
+          .forEach(p -> {
+            String fileName = p.getFileName().toString();
+            List<Path> licenseCandidates =
+                prefixToLicense.entrySet().stream()
+                    .filter(e -> fileName.startsWith(e.getKey()))
+                    .flatMap(e -> e.getValue().stream().filter(path -> areSiblings(path, p)))
+                    .collect(Collectors.toList());
 
-                if (licenseCandidates.size() == 0) {
-                  throw new AssertionError("No licenses covering JAR file: " + p);
-                }
-                if (licenseCandidates.size() > 1) {
-                  throw new AssertionError(
-                      "More than one license covers JAR file: " + p + ", " + licenseCandidates);
-                }
+            if (licenseCandidates.size() == 0) {
+              throw new AssertionError("No licenses covering JAR file: " + p);
+            }
+            if (licenseCandidates.size() > 1) {
+              throw new AssertionError(
+                  "More than one license covers JAR file: " + p + ", " + licenseCandidates);
+            }
 
-                appliedLicenses.addAll(licenseCandidates);
-              });
+            appliedLicenses.addAll(licenseCandidates);
+          });
 
       // Make sure all licenses have been used.
       Set<Path> unusedLicenses =
@@ -157,13 +155,12 @@ public class BasicIT extends DistributionTestBase {
   private Map<String, List<Path>> collectJars(Path base) throws IOException {
     final Map<String, List<Path>> nameToPath = new HashMap<>();
     try (Stream<Path> walk = Files.walk(base)) {
-      walk.forEach(
-          (file) -> {
-            String name = file.getFileName().toString();
-            if (name.toLowerCase(Locale.ROOT).endsWith(".jar")) {
-              nameToPath.computeIfAbsent(name, (k) -> new ArrayList<>()).add(file);
-            }
-          });
+      walk.forEach(file -> {
+        String name = file.getFileName().toString();
+        if (name.toLowerCase(Locale.ROOT).endsWith(".jar")) {
+          nameToPath.computeIfAbsent(name, k -> new ArrayList<>()).add(file);
+        }
+      });
     }
     return nameToPath;
   }
