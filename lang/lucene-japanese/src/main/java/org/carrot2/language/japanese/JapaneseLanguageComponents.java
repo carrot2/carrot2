@@ -24,7 +24,7 @@ public class JapaneseLanguageComponents extends SingleLanguageComponentsProvider
 
   public JapaneseLanguageComponents() {
     super("Carrot2 (Japanese via Apache Lucene components)", NAME);
-    registerResourceless(Stemmer.class, () -> (word) -> null);
+    registerResourceless(Stemmer.class, () -> word -> null);
     registerResourceless(
         Tokenizer.class, () -> new LuceneAnalyzerTokenizerAdapter(new JapaneseAnalyzer()));
     registerResourceless(LabelFormatter.class, () -> new LabelFormatterImpl(" "));

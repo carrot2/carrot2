@@ -66,7 +66,7 @@ class DcsContext {
     if (allowedList != null && !allowedList.isBlank()) {
       Set<String> allowed = Set.of(allowedList.trim().split("[\\s,]+"));
       algorithmsFilter =
-          (algorithm) -> {
+          algorithm -> {
             boolean allow = allowed.contains(algorithm);
             if (!allow) {
               console.debug("Algorithm omitted (context filter): {}", algorithm);
@@ -74,7 +74,7 @@ class DcsContext {
             return allow;
           };
     } else {
-      algorithmsFilter = (algorithm) -> true;
+      algorithmsFilter = algorithm -> true;
     }
 
     this.algorithmSuppliers =
@@ -136,7 +136,7 @@ class DcsContext {
           servletContext.getContextPath() + resourcePath);
 
       ResourceLookup contextLookup = new ServletContextLookup(servletContext, resourcePath);
-      loader.withResourceLookup((provider) -> contextLookup);
+      loader.withResourceLookup(provider -> contextLookup);
     }
 
     // Only load the resources of algorithms we're interested in.

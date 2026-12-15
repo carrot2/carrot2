@@ -225,7 +225,7 @@ public final class STCClusteringAlgorithm extends AttrComposite implements Clust
         "preprocessing",
         AttrObject.builder(BasicPreprocessingPipeline.class)
             .label("Input preprocessing components")
-            .getset(() -> preprocessing, (v) -> preprocessing = v)
+            .getset(() -> preprocessing, v -> preprocessing = v)
             .defaultValue(BasicPreprocessingPipeline::new));
   }
 
@@ -238,7 +238,7 @@ public final class STCClusteringAlgorithm extends AttrComposite implements Clust
 
   {
     ClusteringAlgorithmUtilities.registerDictionaries(
-        attributes, () -> dictionaries, (v) -> dictionaries = v);
+        attributes, () -> dictionaries, v -> dictionaries = v);
   }
 
   private LabelFormatter labelFormatter;
@@ -278,7 +278,7 @@ public final class STCClusteringAlgorithm extends AttrComposite implements Clust
    * Returns a collection of {@link PhraseCandidate}s that have {@link PhraseCandidate#selected} set
    * to <code>false</code>.
    */
-  private static final Predicate<PhraseCandidate> NOT_SELECTED = (p) -> !p.selected;
+  private static final Predicate<PhraseCandidate> NOT_SELECTED = p -> !p.selected;
 
   private GeneralizedSuffixTree.SequenceBuilder sb;
   private PreprocessingContext context;

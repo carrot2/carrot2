@@ -38,28 +38,27 @@ class RightCompleteLabelFilter extends CompleteLabelFilterBase {
 
   List<LabelIndexWithCodes> sortPhraseCodes(List<LabelIndexWithCodes> phrasesWithCodes) {
     return phrasesWithCodes.stream()
-        .sorted(
-            (o1, o2) -> {
-              int[] codesA = o1.getCodes();
-              int[] codesB = o2.getCodes();
+        .sorted((o1, o2) -> {
+          int[] codesA = o1.getCodes();
+          int[] codesB = o2.getCodes();
 
-              int minLength = Math.min(codesA.length, codesB.length);
-              for (int i = 0; i < minLength; i++) {
-                if (codesA[i] < codesB[i]) {
-                  return -1;
-                } else if (codesA[i] > codesB[i]) {
-                  return 1;
-                }
-              }
+          int minLength = Math.min(codesA.length, codesB.length);
+          for (int i = 0; i < minLength; i++) {
+            if (codesA[i] < codesB[i]) {
+              return -1;
+            } else if (codesA[i] > codesB[i]) {
+              return 1;
+            }
+          }
 
-              if (codesA.length < codesB.length) {
-                return -1;
-              } else if (codesA.length > codesB.length) {
-                return 1;
-              }
+          if (codesA.length < codesB.length) {
+            return -1;
+          } else if (codesA.length > codesB.length) {
+            return 1;
+          }
 
-              return 0;
-            })
+          return 0;
+        })
         .collect(Collectors.toList());
   }
 }

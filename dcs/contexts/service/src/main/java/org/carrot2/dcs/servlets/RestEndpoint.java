@@ -57,18 +57,17 @@ class RestEndpoint extends HttpServlet {
             .collect(Collectors.toCollection(ArrayList::new));
 
     // Always add fallback handler at the end.
-    this.errorResponseHandlers.add(
-        exception -> {
-          if (exception instanceof TerminateRequestException) {
-            return new ErrorResponse(
-                ((TerminateRequestException) exception).type,
-                exception.getMessage(),
-                exception.getCause());
-          } else {
-            return new ErrorResponse(
-                ErrorResponseType.UNHANDLED_ERROR, "Unhandled internal exception.", exception);
-          }
-        });
+    this.errorResponseHandlers.add(exception -> {
+      if (exception instanceof TerminateRequestException) {
+        return new ErrorResponse(
+            ((TerminateRequestException) exception).type,
+            exception.getMessage(),
+            exception.getCause());
+      } else {
+        return new ErrorResponse(
+            ErrorResponseType.UNHANDLED_ERROR, "Unhandled internal exception.", exception);
+      }
+    });
 
     this.om = new ObjectMapper();
   }

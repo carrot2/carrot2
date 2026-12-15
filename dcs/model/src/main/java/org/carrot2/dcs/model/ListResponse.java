@@ -36,18 +36,17 @@ public class ListResponse {
   public static Map<String, ClusterRequest> filterSensitiveDataFromTemplates(
       Map<String, ClusterRequest> templates) {
     Map<String, ClusterRequest> templateInfos = new LinkedHashMap<>();
-    templates.forEach(
-        (templateName, requestTemplate) -> {
-          ClusterRequest templateCopy = new ClusterRequest();
-          templateCopy.algorithm = requestTemplate.algorithm;
-          templateCopy.language = requestTemplate.language;
-          // Don't return any algorithm-specific parameters that the template may
-          // have. This may be a security concern if parameters allow something like
-          // local paths or credentials.
-          templateCopy.documents = null;
-          templateCopy.parameters = null;
-          templateInfos.put(templateName, templateCopy);
-        });
+    templates.forEach((templateName, requestTemplate) -> {
+      ClusterRequest templateCopy = new ClusterRequest();
+      templateCopy.algorithm = requestTemplate.algorithm;
+      templateCopy.language = requestTemplate.language;
+      // Don't return any algorithm-specific parameters that the template may
+      // have. This may be a security concern if parameters allow something like
+      // local paths or credentials.
+      templateCopy.documents = null;
+      templateCopy.parameters = null;
+      templateInfos.put(templateName, templateCopy);
+    });
     return templateInfos;
   }
 }

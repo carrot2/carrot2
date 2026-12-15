@@ -61,7 +61,7 @@ public class GlobDictionaryPerfTest extends TestBase {
     for (String sentence : tokenize(content, sentenceIterator)) {
       List<String> lineTokens = new ArrayList<>();
       for (String token : tokenize(sentence, wordIterator)) {
-        lineTokens.add(unique.computeIfAbsent(token, (t) -> t));
+        lineTokens.add(unique.computeIfAbsent(token, t -> t));
       }
       if (!lineTokens.isEmpty()) {
         lines.add(lineTokens);
@@ -94,14 +94,13 @@ public class GlobDictionaryPerfTest extends TestBase {
     GlobDictionary.PatternParser parser = new GlobDictionary.PatternParser();
     List<GlobDictionary.WordPattern> patterns =
         rules.stream()
-            .map(
-                p -> {
-                  try {
-                    return parser.parse(p);
-                  } catch (ParseException e) {
-                    throw new RuntimeException(e);
-                  }
-                })
+            .map(p -> {
+              try {
+                return parser.parse(p);
+              } catch (ParseException e) {
+                throw new RuntimeException(e);
+              }
+            })
             .collect(Collectors.toList());
 
     dictionary = new GlobDictionary(patterns.stream());

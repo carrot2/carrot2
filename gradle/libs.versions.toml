@@ -14,7 +14,7 @@ lucene = "10.6.0"
 # @keep This is the minimum required Java version.
 minJava = "21"
 # @keep This is the google-java-format version used by tidy/ check.
-googleJavaFormat = "1.33.0"
+googleJavaFormat = "2.0.0"
 proguard = "7.10.0"
 
 [libraries]

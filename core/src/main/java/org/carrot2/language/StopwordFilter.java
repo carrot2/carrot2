@@ -34,6 +34,6 @@ public interface StopwordFilter extends Predicate<CharSequence> {
   @Override
   default StopwordFilter and(Predicate<? super CharSequence> other) {
     Objects.requireNonNull(other);
-    return (t) -> test(t) && other.test(t);
+    return t -> test(t) && other.test(t);
   }
 }

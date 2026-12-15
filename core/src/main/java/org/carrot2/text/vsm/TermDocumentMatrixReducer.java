@@ -33,7 +33,7 @@ public class TermDocumentMatrixReducer extends AttrComposite {
         "factorizationFactory",
         AttrObject.builder(MatrixFactorizationFactory.class)
             .label("Term-document matrix factorization method")
-            .getset(() -> factorizationFactory, (v) -> factorizationFactory = v)
+            .getset(() -> factorizationFactory, v -> factorizationFactory = v)
             .defaultValue(NonnegativeMatrixFactorizationEDFactory::new));
   }
 

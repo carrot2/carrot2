@@ -139,13 +139,13 @@ public final class PreprocessingContext implements Closeable {
             TabularOutput.to(sw)
                 .noAutoFlush()
                 .addColumn("#")
-                .addColumn("token", (spec) -> spec.alignLeft())
+                .addColumn("token", spec -> spec.alignLeft())
                 .addColumn("type")
                 .addColumn("fieldIndex")
-                .addColumn("=>field", (spec) -> spec.alignLeft())
+                .addColumn("=>field", spec -> spec.alignLeft())
                 .addColumn("docIdx")
                 .addColumn("wordIdx")
-                .addColumn("=>word", (spec) -> spec.alignLeft())
+                .addColumn("=>word", spec -> spec.alignLeft())
                 .build();
 
         for (int i = 0; i < image.length; i++, t.nextRow()) {
@@ -170,7 +170,7 @@ public final class PreprocessingContext implements Closeable {
                 .addColumn("#")
                 .addColumn("sa")
                 .addColumn("lcp")
-                .addColumn("=>words", (spec) -> spec.alignLeft())
+                .addColumn("=>words", spec -> spec.alignLeft())
                 .build();
 
         sw.append("\n");

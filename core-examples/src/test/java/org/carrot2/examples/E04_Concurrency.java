@@ -56,7 +56,7 @@ public class E04_Concurrency {
 
     // fragment-start{ephemeral}
     Function<Stream<Document>, List<Cluster<Document>>> processor =
-        (documentStream) -> {
+        documentStream -> {
           // Algorithm instances are created per-call (per-thread)
           LingoClusteringAlgorithm algorithm = new LingoClusteringAlgorithm();
           // ...configured in place
@@ -90,7 +90,7 @@ public class E04_Concurrency {
 
     // Reuse the previously populated map to create a new cloned instance.
     Function<Stream<Document>, List<Cluster<Document>>> processor =
-        (documentStream) -> {
+        documentStream -> {
           ClusteringAlgorithm cloned;
           cloned = Attrs.fromMap(ClusteringAlgorithm.class, attrs);
           return cloned.cluster(documentStream, english);
@@ -111,36 +111,34 @@ public class E04_Concurrency {
     // default fork-join pool).
     Collection<Callable<List<Cluster<Document>>>> tasks =
         IntStream.range(0, 50)
-            .mapToObj(
-                ord ->
-                    (Callable<List<Cluster<Document>>>)
-                        () -> {
-                          // Shuffle input documents for each request.
-                          ArrayList<String[]> fieldValues =
-                              new ArrayList<>(Arrays.asList(ExamplesData.DOCUMENTS_DATA_MINING));
-                          Collections.shuffle(fieldValues, new Random(ord));
+            .mapToObj(ord ->
+                (Callable<List<Cluster<Document>>>)
+                    () -> {
+                      // Shuffle input documents for each request.
+                      ArrayList<String[]> fieldValues =
+                          new ArrayList<>(Arrays.asList(ExamplesData.DOCUMENTS_DATA_MINING));
+                      Collections.shuffle(fieldValues, new Random(ord));
 
-                          Stream<Document> documentStream =
-                              fieldValues.stream()
-                                  .map(
-                                      fields ->
-                                          (fieldVisitor) -> {
-                                            fieldVisitor.accept("title", fields[1]);
-                                            fieldVisitor.accept("content", fields[2]);
-                                          });
+                      Stream<Document> documentStream =
+                          fieldValues.stream()
+                              .map(fields ->
+                                  fieldVisitor -> {
+                                    fieldVisitor.accept("title", fields[1]);
+                                    fieldVisitor.accept("content", fields[2]);
+                                  });
 
-                          long start = System.nanoTime();
-                          List<Cluster<Document>> clusters = processor.apply(documentStream);
-                          long end = System.nanoTime();
-                          System.out.println(
-                              String.format(
-                                  Locale.ROOT,
-                                  "Done clustering request: %d [%.2f sec.], %d cluster(s)",
-                                  ord,
-                                  (end - start) / (double) TimeUnit.SECONDS.toNanos(1),
-                                  clusters.size()));
-                          return clusters;
-                        })
+                      long start = System.nanoTime();
+                      List<Cluster<Document>> clusters = processor.apply(documentStream);
+                      long end = System.nanoTime();
+                      System.out.println(
+                          String.format(
+                              Locale.ROOT,
+                              "Done clustering request: %d [%.2f sec.], %d cluster(s)",
+                              ord,
+                              (end - start) / (double) TimeUnit.SECONDS.toNanos(1),
+                              clusters.size()));
+                      return clusters;
+                    })
             .collect(Collectors.toList());
 
     ExecutorService service = ForkJoinPool.commonPool();

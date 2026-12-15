@@ -24,7 +24,7 @@ public class KoreanLanguageComponents extends SingleLanguageComponentsProviderIm
 
   public KoreanLanguageComponents() {
     super("Carrot2 (Korean via Apache Lucene components)", NAME);
-    registerResourceless(Stemmer.class, () -> (word) -> null);
+    registerResourceless(Stemmer.class, () -> word -> null);
     registerResourceless(
         Tokenizer.class, () -> new LuceneAnalyzerTokenizerAdapter(new KoreanAnalyzer()));
     registerResourceless(LabelFormatter.class, () -> new LabelFormatterImpl(" "));

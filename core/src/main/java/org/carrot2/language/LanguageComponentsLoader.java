@@ -53,11 +53,10 @@ public final class LanguageComponentsLoader {
     if (algorithmRestriction != null) {
       Set<Class<?>> components =
           Arrays.stream(algorithmRestriction)
-              .flatMap(
-                  algorithm ->
-                      Stream.concat(
-                          algorithm.optionalLanguageComponents().stream(),
-                          algorithm.requiredLanguageComponents().stream()))
+              .flatMap(algorithm ->
+                  Stream.concat(
+                      algorithm.optionalLanguageComponents().stream(),
+                      algorithm.requiredLanguageComponents().stream()))
               .collect(Collectors.toSet());
       componentFilters =
           fullSet -> {
@@ -97,10 +96,9 @@ public final class LanguageComponentsLoader {
       var algorithm = algorithmRestriction[0];
       preloadedSuppliers
           .entrySet()
-          .removeIf(
-              e -> {
-                return !algorithm.supports(new LanguageComponents(e.getKey(), e.getValue()));
-              });
+          .removeIf(e -> {
+            return !algorithm.supports(new LanguageComponents(e.getKey(), e.getValue()));
+          });
     }
 
     return new LoadedLanguages(preloadedSuppliers);
@@ -142,27 +140,25 @@ public final class LanguageComponentsLoader {
   }
 
   private void sanityCheck(Map<String, List<LanguageComponentsProvider>> languageProviders) {
-    languageProviders.forEach(
-        (language, providers) -> {
-          Map<Class<?>, LanguageComponentsProvider> byComponent = new HashMap<>();
-          providers.forEach(
-              provider -> {
-                for (Class<?> componentType : provider.componentTypes()) {
-                  LanguageComponentsProvider previous = byComponent.put(componentType, provider);
-                  if (previous != null) {
-                    throw new RuntimeException(
-                        String.format(
-                            Locale.ROOT,
-                            "Language '%s' has multiple providers of component '%s': %s",
-                            language,
-                            componentType.getSimpleName(),
-                            Stream.of(previous, provider)
-                                .map(s -> s.getClass().getName())
-                                .collect(Collectors.joining(", "))));
-                  }
-                }
-              });
-        });
+    languageProviders.forEach((language, providers) -> {
+      Map<Class<?>, LanguageComponentsProvider> byComponent = new HashMap<>();
+      providers.forEach(provider -> {
+        for (Class<?> componentType : provider.componentTypes()) {
+          LanguageComponentsProvider previous = byComponent.put(componentType, provider);
+          if (previous != null) {
+            throw new RuntimeException(
+                String.format(
+                    Locale.ROOT,
+                    "Language '%s' has multiple providers of component '%s': %s",
+                    language,
+                    componentType.getSimpleName(),
+                    Stream.of(previous, provider)
+                        .map(s -> s.getClass().getName())
+                        .collect(Collectors.joining(", "))));
+          }
+        }
+      });
+    });
   }
 
   private ClassLoader defaultSpiClassloader() {

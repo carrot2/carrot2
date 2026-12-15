@@ -66,7 +66,7 @@ public class CompletePreprocessingPipeline extends AttrComposite implements Cont
         "labelFilters",
         AttrObject.builder(LabelFilterProcessor.class)
             .label("Cluster label filters")
-            .getset(() -> labelFilters, (v) -> labelFilters = v)
+            .getset(() -> labelFilters, v -> labelFilters = v)
             .defaultValue(LabelFilterProcessor::new));
   }
 
@@ -78,7 +78,7 @@ public class CompletePreprocessingPipeline extends AttrComposite implements Cont
         "documentAssigner",
         AttrObject.builder(DocumentAssigner.class)
             .label("Control over cluster-document assignment")
-            .getset(() -> documentAssigner, (v) -> documentAssigner = v)
+            .getset(() -> documentAssigner, v -> documentAssigner = v)
             .defaultValue(DocumentAssigner::new));
   }
 

@@ -174,7 +174,7 @@ public final class TabularOutput {
     this.columnSeparator = colSeparator;
     this.columns =
         columns.entrySet().stream()
-            .map((e) -> new ColumnData(e.getKey(), e.getValue()))
+            .map(e -> new ColumnData(e.getKey(), e.getValue()))
             .collect(Collectors.toList());
   }
 
@@ -253,7 +253,7 @@ public final class TabularOutput {
           String.join(
               columnSeparator,
               columns.stream()
-                  .map((d) -> align(d.spec.alignment, d.name, d.width))
+                  .map(d -> align(d.spec.alignment, d.name, d.width))
                   .collect(Collectors.toList())));
       writer.write("\n");
     }

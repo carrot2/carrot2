@@ -23,7 +23,7 @@ public class AttrInteger extends Attr<Integer> {
       addConstraint(
           Constraint.named(
               "value >= " + minInclusive,
-              (v) -> {
+              v -> {
                 if (v != null && v < minInclusive) {
                   throw new IllegalArgumentException("Value must be >= " + minInclusive + ": " + v);
                 }
@@ -35,7 +35,7 @@ public class AttrInteger extends Attr<Integer> {
       addConstraint(
           Constraint.named(
               "value <= " + maxInclusive,
-              (v) -> {
+              v -> {
                 if (v != null && v > maxInclusive) {
                   throw new IllegalArgumentException("Value must be <= " + maxInclusive + ": " + v);
                 }

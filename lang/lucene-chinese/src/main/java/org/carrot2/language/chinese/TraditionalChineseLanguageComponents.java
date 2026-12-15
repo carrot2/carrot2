@@ -27,7 +27,7 @@ public class TraditionalChineseLanguageComponents extends SingleLanguageComponen
 
   public TraditionalChineseLanguageComponents() {
     super("Carrot2 (Traditional Chinese via Apache Lucene components)", NAME);
-    registerResourceless(Stemmer.class, () -> (word) -> null);
+    registerResourceless(Stemmer.class, () -> word -> null);
     registerResourceless(
         Tokenizer.class,
         () -> new LuceneAnalyzerTokenizerAdapter(new TraditionalChineseAnalyzer()));

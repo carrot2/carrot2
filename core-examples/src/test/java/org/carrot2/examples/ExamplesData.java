@@ -823,11 +823,10 @@ public final class ExamplesData {
 
   public static Stream<Document> documentStream() {
     return Arrays.stream(ExamplesData.DOCUMENTS_DATA_MINING)
-        .map(
-            fields ->
-                (fieldVisitor) -> {
-                  fieldVisitor.accept("title", fields[1]);
-                  fieldVisitor.accept("content", fields[2]);
-                });
+        .map(fields ->
+            fieldVisitor -> {
+              fieldVisitor.accept("title", fields[1]);
+              fieldVisitor.accept("content", fields[2]);
+            });
   }
 }

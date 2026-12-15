@@ -36,7 +36,7 @@ public class DistributionApiSourcesCompilableIT extends DistributionTestBase {
 
     execute(
         task,
-        (output) -> {
+        output -> {
           Assertions.assertThat(output).contains("BUILD SUCCESSFUL in");
         });
   }

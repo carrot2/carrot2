@@ -99,7 +99,7 @@ public class GlobDictionary implements Predicate<CharSequence> {
     // normalized inputTerms
     String[] normalizedTerms = normalize(inputTerms);
 
-    return find(inputTerms, normalizedTerms, null, (p) -> true);
+    return find(inputTerms, normalizedTerms, null, p -> true);
   }
 
   /**
@@ -183,9 +183,9 @@ public class GlobDictionary implements Predicate<CharSequence> {
   private void compile(Stream<WordPattern> patterns, Function<String, String> tokenNormalization) {
     HashMap<String, String> cache = new HashMap<>();
     Function<String, String> normalize =
-        (s) -> {
+        s -> {
           String normalized = tokenNormalization.apply(s);
-          return cache.computeIfAbsent(normalized, (x) -> normalized);
+          return cache.computeIfAbsent(normalized, x -> normalized);
         };
 
     // Fail on invalid inputs.
@@ -193,21 +193,20 @@ public class GlobDictionary implements Predicate<CharSequence> {
 
     // Rewrite patterns so that tokens with NORMALIZED matching have a prenormalized image.
     patterns =
-        patterns.map(
-            (pattern) -> {
-              List<Token> modifiedTokens = new ArrayList<>(pattern.tokens.size());
-              boolean hadChanges = false;
-              for (var t : pattern.tokens()) {
-                if (t.matchType == GlobDictionary.MatchType.NORMALIZED) {
-                  hadChanges = true;
-                  modifiedTokens.add(new Token(normalize.apply(t.image), t.matchType, t.typeBits));
-                } else {
-                  modifiedTokens.add(t);
-                }
-              }
+        patterns.map(pattern -> {
+          List<Token> modifiedTokens = new ArrayList<>(pattern.tokens.size());
+          boolean hadChanges = false;
+          for (var t : pattern.tokens()) {
+            if (t.matchType == GlobDictionary.MatchType.NORMALIZED) {
+              hadChanges = true;
+              modifiedTokens.add(new Token(normalize.apply(t.image), t.matchType, t.typeBits));
+            } else {
+              modifiedTokens.add(t);
+            }
+          }
 
-              return hadChanges ? new WordPattern(modifiedTokens, pattern.payload) : pattern;
-            });
+          return hadChanges ? new WordPattern(modifiedTokens, pattern.payload) : pattern;
+        });
 
     // Sort patterns on input for hash consistency.
     patterns = patterns.sorted();
@@ -215,34 +214,32 @@ public class GlobDictionary implements Predicate<CharSequence> {
     // Create a simple inverted index from tokens to the patterns they occur in.
     HashMap<String, List<WordPattern>> tokenToPatterns = new HashMap<>();
     HashMap<Integer, List<WordPattern>> pureTypePatterns = new HashMap<>();
-    patterns.forEach(
-        (pattern) -> {
-          Set<Object> useKey = new HashSet<>();
-          boolean indexed = false;
-          for (Token t : pattern.tokens) {
-            if (t.matchType.isIndexable() && t.matchType != MatchType.ANY_OF_TYPE) {
-              indexed = true;
-              // Normalized tokens already have normalized images.
-              String key =
-                  (t.matchType == MatchType.NORMALIZED ? t.image : normalize.apply(t.image));
-              if (useKey.add(key)) {
-                tokenToPatterns.computeIfAbsent(key, k -> new ArrayList<>()).add(pattern);
-              }
-            }
+    patterns.forEach(pattern -> {
+      Set<Object> useKey = new HashSet<>();
+      boolean indexed = false;
+      for (Token t : pattern.tokens) {
+        if (t.matchType.isIndexable() && t.matchType != MatchType.ANY_OF_TYPE) {
+          indexed = true;
+          // Normalized tokens already have normalized images.
+          String key = (t.matchType == MatchType.NORMALIZED ? t.image : normalize.apply(t.image));
+          if (useKey.add(key)) {
+            tokenToPatterns.computeIfAbsent(key, k -> new ArrayList<>()).add(pattern);
           }
+        }
+      }
 
-          if (!indexed) {
-            // A pure type pattern.
-            for (Token t : pattern.tokens) {
-              if (t.matchType == MatchType.ANY_OF_TYPE) {
-                var key = t.typeBits;
-                if (useKey.add(key)) {
-                  pureTypePatterns.computeIfAbsent(key, (k) -> new ArrayList<>()).add(pattern);
-                }
-              }
+      if (!indexed) {
+        // A pure type pattern.
+        for (Token t : pattern.tokens) {
+          if (t.matchType == MatchType.ANY_OF_TYPE) {
+            var key = t.typeBits;
+            if (useKey.add(key)) {
+              pureTypePatterns.computeIfAbsent(key, k -> new ArrayList<>()).add(pattern);
             }
           }
-        });
+        }
+      }
+    });
 
     assert noDuplicateRules(tokenToPatterns.values());
     assert noDuplicateRules(pureTypePatterns.values());
@@ -252,14 +249,13 @@ public class GlobDictionary implements Predicate<CharSequence> {
   }
 
   private boolean noDuplicateRules(Collection<List<WordPattern>> values) {
-    values.forEach(
-        v -> {
-          var unique = Collections.newSetFromMap(new IdentityHashMap<>());
-          unique.addAll(values);
-          if (unique.size() != values.size()) {
-            throw new AssertionError("Duplicate rules detected.");
-          }
-        });
+    values.forEach(v -> {
+      var unique = Collections.newSetFromMap(new IdentityHashMap<>());
+      unique.addAll(values);
+      if (unique.size() != values.size()) {
+        throw new AssertionError("Duplicate rules detected.");
+      }
+    });
     return true;
   }
 
@@ -868,7 +864,7 @@ public class GlobDictionary implements Predicate<CharSequence> {
   }
 
   public static Function<String, String> defaultTokenNormalization() {
-    return (s) -> s.toLowerCase(Locale.ROOT);
+    return s -> s.toLowerCase(Locale.ROOT);
   }
 
   public static GlobDictionary compilePatterns(Stream<String> entries) {
@@ -878,34 +874,33 @@ public class GlobDictionary implements Predicate<CharSequence> {
     Stream<WordPattern> compiled =
         entries
             .filter(pattern -> !StringUtils.isNullOrEmpty(pattern.trim()))
-            .map(
-                (pattern) -> {
-                  try {
-                    return parser.parse(pattern);
-                  } catch (ParseException e) {
-                    if (warningsEmitted.get() < 10) {
-                      StringBuilder positionMark = new StringBuilder();
-                      int errorOffset = e.getErrorOffset();
-                      if (errorOffset >= 0) {
-                        positionMark.append(pattern);
-                        positionMark.setLength(errorOffset);
-                        positionMark.insert(errorOffset, "<here>");
-                        positionMark.insert(0, ", at: ");
-                      }
-
-                      errors.add(
-                          "Could not parse pattern: "
-                              + pattern
-                              + positionMark
-                              + ", reason: "
-                              + e.getMessage()
-                              + (warningsEmitted.incrementAndGet() == 10
-                                  ? " (any following warnings suppressed)"
-                                  : ""));
-                    }
-                    return null;
+            .map(pattern -> {
+              try {
+                return parser.parse(pattern);
+              } catch (ParseException e) {
+                if (warningsEmitted.get() < 10) {
+                  StringBuilder positionMark = new StringBuilder();
+                  int errorOffset = e.getErrorOffset();
+                  if (errorOffset >= 0) {
+                    positionMark.append(pattern);
+                    positionMark.setLength(errorOffset);
+                    positionMark.insert(errorOffset, "<here>");
+                    positionMark.insert(0, ", at: ");
                   }
-                })
+
+                  errors.add(
+                      "Could not parse pattern: "
+                          + pattern
+                          + positionMark
+                          + ", reason: "
+                          + e.getMessage()
+                          + (warningsEmitted.incrementAndGet() == 10
+                              ? " (any following warnings suppressed)"
+                              : ""));
+                }
+                return null;
+              }
+            })
             .filter(Objects::nonNull);
 
     if (!errors.isEmpty()) {

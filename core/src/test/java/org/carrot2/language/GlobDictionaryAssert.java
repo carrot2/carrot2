@@ -41,16 +41,15 @@ class GlobDictionaryAssert {
         String[] normalized = dictionary.normalize(tokens);
         int[] types =
             Stream.of(raw)
-                .mapToInt(
-                    t -> {
-                      int type = 0;
-                      if (t.indexOf(":") > 0) {
-                        for (String tok : t.substring(t.indexOf(":") + 1).split("&")) {
-                          type |= tokenTypes.get(tok);
-                        }
-                      }
-                      return type;
-                    })
+                .mapToInt(t -> {
+                  int type = 0;
+                  if (t.indexOf(":") > 0) {
+                    for (String tok : t.substring(t.indexOf(":") + 1).split("&")) {
+                      type |= tokenTypes.get(tok);
+                    }
+                  }
+                  return type;
+                })
                 .toArray();
 
         Assertions.assertThat(dictionary.find(tokens, normalized, types, p -> true))
@@ -87,7 +86,7 @@ class GlobDictionaryAssert {
         tokens,
         normalized,
         null,
-        (p) -> {
+        p -> {
           rules.add(p);
           return false;
         });

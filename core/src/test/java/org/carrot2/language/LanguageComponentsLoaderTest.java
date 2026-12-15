@@ -36,10 +36,9 @@ public class LanguageComponentsLoaderTest extends TestBase {
       perLangProviders.stream()
           .collect(Collectors.groupingBy(LanguageComponentsProvider::getClass))
           .values()
-          .forEach(
-              providersByClass -> {
-                Assertions.assertThat(providersByClass).hasSize(1);
-              });
+          .forEach(providersByClass -> {
+            Assertions.assertThat(providersByClass).hasSize(1);
+          });
     }
   }
 

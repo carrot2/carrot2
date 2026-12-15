@@ -95,7 +95,7 @@ public class EphemeralDictionaries extends AttrComposite {
       languageComponents =
           languageComponents.override(
               StopwordFilter.class,
-              (previous) ->
+              previous ->
                   () -> {
                     StopwordFilter previousFilter = previous.get();
                     if (previousFilter != null) {
@@ -117,7 +117,7 @@ public class EphemeralDictionaries extends AttrComposite {
       languageComponents =
           languageComponents.override(
               LabelFilter.class,
-              (previous) ->
+              previous ->
                   () -> {
                     LabelFilter previousFilter = previous.get();
                     if (previousFilter != null) {

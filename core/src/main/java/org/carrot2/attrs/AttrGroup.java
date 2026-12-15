@@ -20,50 +20,50 @@ public final class AttrGroup {
 
   public <T extends AcceptingVisitor> AttrObject<T> register(String key, AttrObject<T> attr) {
     checkNewKey(key);
-    attrs.put(key, (visitor) -> visitor.visit(key, attr));
+    attrs.put(key, visitor -> visitor.visit(key, attr));
     return attr;
   }
 
   public <T extends AcceptingVisitor> AttrObjectArray<T> register(
       String key, AttrObjectArray<T> attr) {
     checkNewKey(key);
-    attrs.put(key, (visitor) -> visitor.visit(key, attr));
+    attrs.put(key, visitor -> visitor.visit(key, attr));
     return attr;
   }
 
   public <T extends Enum<T>> AttrEnum<T> register(String key, AttrEnum<T> attr) {
     checkNewKey(key);
-    attrs.put(key, (visitor) -> visitor.visit(key, attr));
+    attrs.put(key, visitor -> visitor.visit(key, attr));
     return attr;
   }
 
   public AttrInteger register(String key, AttrInteger attr) {
     checkNewKey(key);
-    attrs.put(key, (visitor) -> visitor.visit(key, attr));
+    attrs.put(key, visitor -> visitor.visit(key, attr));
     return attr;
   }
 
   public AttrBoolean register(String key, AttrBoolean attr) {
     checkNewKey(key);
-    attrs.put(key, (visitor) -> visitor.visit(key, attr));
+    attrs.put(key, visitor -> visitor.visit(key, attr));
     return attr;
   }
 
   public AttrDouble register(String key, AttrDouble attr) {
     checkNewKey(key);
-    attrs.put(key, (visitor) -> visitor.visit(key, attr));
+    attrs.put(key, visitor -> visitor.visit(key, attr));
     return attr;
   }
 
   public AttrString register(String key, AttrString attr) {
     checkNewKey(key);
-    attrs.put(key, (visitor) -> visitor.visit(key, attr));
+    attrs.put(key, visitor -> visitor.visit(key, attr));
     return attr;
   }
 
   public AttrStringArray register(String key, AttrStringArray attr) {
     checkNewKey(key);
-    attrs.put(key, (visitor) -> visitor.visit(key, attr));
+    attrs.put(key, visitor -> visitor.visit(key, attr));
     return attr;
   }
 

@@ -109,20 +109,19 @@ public class AliasMapper implements ClassNameMapper {
       factory
           .mapper()
           .aliases()
-          .forEach(
-              (key, alias) -> {
-                if (keyToFactoryName.containsKey(key)) {
-                  throw new RuntimeException(
-                      String.format(
-                          Locale.ROOT,
-                          "Class alias named '%s' already defined by more than one factory: %s, %s",
-                          key,
-                          name,
-                          keyToFactoryName.get(key)));
-                }
-                keyToFactoryName.put(key, name);
-                composite.alias(key, alias);
-              });
+          .forEach((key, alias) -> {
+            if (keyToFactoryName.containsKey(key)) {
+              throw new RuntimeException(
+                  String.format(
+                      Locale.ROOT,
+                      "Class alias named '%s' already defined by more than one factory: %s, %s",
+                      key,
+                      name,
+                      keyToFactoryName.get(key)));
+            }
+            keyToFactoryName.put(key, name);
+            composite.alias(key, alias);
+          });
     }
     return composite;
   }

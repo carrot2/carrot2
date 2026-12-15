@@ -34,7 +34,7 @@ public class PolishLanguageComponents extends SingleLanguageComponentsProviderIm
 
   private Stemmer createStemmer() {
     PolishStemmer stemmer = new PolishStemmer();
-    return (word) -> {
+    return word -> {
       final List<WordData> stems = stemmer.lookup(word);
       if (stems == null || stems.isEmpty()) {
         return null;

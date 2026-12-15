@@ -180,15 +180,14 @@ public class ClusterServlet extends RestEndpoint {
 
   private List<Cluster<Integer>> adapt(List<Cluster<DocumentRef>> clusters) {
     return clusters.stream()
-        .map(
-            c -> {
-              Cluster<Integer> clone = new Cluster<>();
-              clone.setScore(c.getScore());
-              c.getLabels().forEach(clone::addLabel);
-              c.getDocuments().forEach(doc -> clone.addDocument(doc.ord));
-              adapt(c.getClusters()).forEach(clone::addCluster);
-              return clone;
-            })
+        .map(c -> {
+          Cluster<Integer> clone = new Cluster<>();
+          clone.setScore(c.getScore());
+          c.getLabels().forEach(clone::addLabel);
+          c.getDocuments().forEach(doc -> clone.addDocument(doc.ord));
+          adapt(c.getClusters()).forEach(clone::addCluster);
+          return clone;
+        })
         .collect(Collectors.toList());
   }
 

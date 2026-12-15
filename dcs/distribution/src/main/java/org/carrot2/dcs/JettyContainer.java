@@ -270,11 +270,10 @@ public class JettyContainer {
 
           @Override
           public Thread newThread(Runnable runnable) {
-            return new Thread(
-                () -> {
-                  Thread.currentThread().setName("T" + tid.incrementAndGet());
-                  runnable.run();
-                });
+            return new Thread(() -> {
+              Thread.currentThread().setName("T" + tid.incrementAndGet());
+              runnable.run();
+            });
           }
         };
 

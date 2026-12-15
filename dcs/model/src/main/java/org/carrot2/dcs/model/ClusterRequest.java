@@ -54,20 +54,18 @@ public class ClusterRequest {
 
     @Override
     public void visitFields(BiConsumer<String, String> fieldConsumer) {
-      fields.forEach(
-          (key, values) -> {
-            values.forEach(value -> fieldConsumer.accept(key, value));
-          });
+      fields.forEach((key, values) -> {
+        values.forEach(value -> fieldConsumer.accept(key, value));
+      });
     }
 
     public static class ToJsonMap extends StdConverter<Document, Map<String, Object>> {
       @Override
       public Map<String, Object> convert(Document value) {
         LinkedHashMap<String, Object> out = new LinkedHashMap<>();
-        value.fields.forEach(
-            (fldName, fldValue) -> {
-              out.put(fldName, fldValue.size() == 1 ? fldValue.get(0) : fldValue);
-            });
+        value.fields.forEach((fldName, fldValue) -> {
+          out.put(fldName, fldValue.size() == 1 ? fldValue.get(0) : fldValue);
+        });
         return out;
       }
     }

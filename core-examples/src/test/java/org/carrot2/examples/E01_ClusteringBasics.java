@@ -45,12 +45,11 @@ public class E01_ClusteringBasics {
     // Each such document provides text content fields to a visitor.
     Stream<Document> documentStream =
         Arrays.stream(ExamplesData.DOCUMENTS_DATA_MINING)
-            .map(
-                fields ->
-                    (fieldVisitor) -> {
-                      fieldVisitor.accept("title", fields[1]);
-                      fieldVisitor.accept("content", fields[2]);
-                    });
+            .map(fields ->
+                fieldVisitor -> {
+                  fieldVisitor.accept("title", fields[1]);
+                  fieldVisitor.accept("content", fields[2]);
+                });
     // fragment-end{clustering-document-stream}
 
     // fragment-start{clustering}

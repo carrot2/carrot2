@@ -58,7 +58,7 @@ public class LabelFilterProcessor extends AttrComposite {
         "queryLabelFilter",
         AttrObject.builder(QueryLabelFilter.class)
             .label("Filters out labels consisting of query hint terms")
-            .getset(() -> queryLabelFilter, (v) -> queryLabelFilter = v)
+            .getset(() -> queryLabelFilter, v -> queryLabelFilter = v)
             .defaultValue(QueryLabelFilter::new));
   }
 
@@ -70,7 +70,7 @@ public class LabelFilterProcessor extends AttrComposite {
         "stopWordLabelFilter",
         AttrObject.builder(StopWordLabelFilter.class)
             .label("Filters out labels starting or ending with ignorable words")
-            .getset(() -> stopWordLabelFilter, (v) -> stopWordLabelFilter = v)
+            .getset(() -> stopWordLabelFilter, v -> stopWordLabelFilter = v)
             .defaultValue(StopWordLabelFilter::new));
   }
 
@@ -82,7 +82,7 @@ public class LabelFilterProcessor extends AttrComposite {
         "stopLabelFilter",
         AttrObject.builder(StopLabelFilter.class)
             .label("Filters out labels tagged ignorable by the lexical data filters")
-            .getset(() -> stopLabelFilter, (v) -> stopLabelFilter = v)
+            .getset(() -> stopLabelFilter, v -> stopLabelFilter = v)
             .defaultValue(StopLabelFilter::new));
   }
 
@@ -94,7 +94,7 @@ public class LabelFilterProcessor extends AttrComposite {
         "numericLabelFilter",
         AttrObject.builder(NumericLabelFilter.class)
             .label("Filters out labels that start with numerics")
-            .getset(() -> numericLabelFilter, (v) -> numericLabelFilter = v)
+            .getset(() -> numericLabelFilter, v -> numericLabelFilter = v)
             .defaultValue(NumericLabelFilter::new));
   }
 
@@ -107,7 +107,7 @@ public class LabelFilterProcessor extends AttrComposite {
         AttrObject.builder(CompleteLabelFilter.class)
             .label(
                 "Filters out labels that appear to be sub-sequences of other good candidate phrases")
-            .getset(() -> completeLabelFilter, (v) -> completeLabelFilter = v)
+            .getset(() -> completeLabelFilter, v -> completeLabelFilter = v)
             .defaultValue(CompleteLabelFilter::new));
   }
 
@@ -119,7 +119,7 @@ public class LabelFilterProcessor extends AttrComposite {
         "minLengthLabelFilter",
         AttrObject.builder(MinLengthLabelFilter.class)
             .label("Filters out labels that are shorter than the provided threshold")
-            .getset(() -> minLengthLabelFilter, (v) -> minLengthLabelFilter = v)
+            .getset(() -> minLengthLabelFilter, v -> minLengthLabelFilter = v)
             .defaultValue(MinLengthLabelFilter::new));
   }
 
@@ -131,7 +131,7 @@ public class LabelFilterProcessor extends AttrComposite {
         "genitiveLabelFilter",
         AttrObject.builder(GenitiveLabelFilter.class)
             .label("Filters out labels ending with Saxon Genitive ('s)")
-            .getset(() -> genitiveLabelFilter, (v) -> genitiveLabelFilter = v)
+            .getset(() -> genitiveLabelFilter, v -> genitiveLabelFilter = v)
             .defaultValue(GenitiveLabelFilter::new));
   }
 
@@ -151,12 +151,11 @@ public class LabelFilterProcessor extends AttrComposite {
             numericLabelFilter,
             stopLabelFilter,
             completeLabelFilter)
-        .forEachOrdered(
-            (ContextLabelFilter filter) -> {
-              if (filter != null && filter.isEnabled()) {
-                filter.filter(context, acceptedStems, acceptedPhrases);
-              }
-            });
+        .forEachOrdered((ContextLabelFilter filter) -> {
+          if (filter != null && filter.isEnabled()) {
+            filter.filter(context, acceptedStems, acceptedPhrases);
+          }
+        });
 
     final IntArrayList acceptedFeatures =
         new IntArrayList(acceptedStems.length + acceptedPhrases.length);

@@ -29,7 +29,7 @@ public class ListServletTest extends AbstractServletTest {
   @Test
   public void testGet() throws Exception {
     setupMockTemplates(
-        (name) -> resourceStream("template1.json"),
+        name -> resourceStream("template1.json"),
         "01 template2.json",
         "02-template1.json",
         "03 - template3.json");
@@ -55,12 +55,11 @@ public class ListServletTest extends AbstractServletTest {
             STCClusteringAlgorithm.NAME);
 
     List<String> allLangs = new ArrayList<>(LanguageComponents.loader().load().languages());
-    response.algorithms.forEach(
-        (algorithm, langs) -> {
-          Assertions.assertThat(langs)
-              .as("Algorithm: " + algorithm)
-              .containsExactlyElementsOf(allLangs);
-        });
+    response.algorithms.forEach((algorithm, langs) -> {
+      Assertions.assertThat(langs)
+          .as("Algorithm: " + algorithm)
+          .containsExactlyElementsOf(allLangs);
+    });
 
     Assertions.assertThat(response.templates.keySet().stream())
         .containsExactly("template2", "template1", "template3");

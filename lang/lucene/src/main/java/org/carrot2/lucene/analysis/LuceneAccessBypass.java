@@ -21,12 +21,11 @@ public class LuceneAccessBypass {
   public static Stemmer getArabicStemmer() {
     final ArabicStemmer stemmer = new ArabicStemmer();
     final ArabicNormalizer normalizer = new ArabicNormalizer();
-    return new LuceneStemmerAdapter(
-        (word, len) -> {
-          int newLen = normalizer.normalize(word, len);
-          newLen = stemmer.stem(word, newLen);
-          return newLen;
-        });
+    return new LuceneStemmerAdapter((word, len) -> {
+      int newLen = normalizer.normalize(word, len);
+      newLen = stemmer.stem(word, newLen);
+      return newLen;
+    });
   }
 
   public static Stemmer getBrazilianStemmer() {

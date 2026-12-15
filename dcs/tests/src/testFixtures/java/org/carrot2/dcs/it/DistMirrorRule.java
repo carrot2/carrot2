@@ -48,7 +48,7 @@ public class DistMirrorRule extends TestRuleAdapter {
     mirrorPath =
         RandomizedTest.randomFrom(
                 Arrays.<Function<Path, Path>>asList(
-                    (path) -> path.resolve("New Folder (2)"), (path) -> path))
+                    path -> path.resolve("New Folder (2)"), path -> path))
             .apply(RandomizedTest.newTempDir(LifecycleScope.SUITE).toAbsolutePath().normalize());
 
     Files.createDirectories(mirrorPath);

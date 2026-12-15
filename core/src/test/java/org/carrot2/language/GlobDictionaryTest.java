@@ -34,7 +34,7 @@ public class GlobDictionaryTest extends TestBase {
                 "type2", 2));
 
     Function<String, String> toString =
-        (in) -> {
+        in -> {
           try {
             return parser.parse(in).tokens().stream()
                 .map(Objects::toString)
@@ -432,14 +432,13 @@ public class GlobDictionaryTest extends TestBase {
     var dict =
         new GlobDictionary(
             Map.of("one", 1, "two", "two").entrySet().stream()
-                .map(
-                    e -> {
-                      try {
-                        return parser.parse(e.getKey(), e.getValue());
-                      } catch (ParseException x) {
-                        throw new RuntimeException(x);
-                      }
-                    }));
+                .map(e -> {
+                  try {
+                    return parser.parse(e.getKey(), e.getValue());
+                  } catch (ParseException x) {
+                    throw new RuntimeException(x);
+                  }
+                }));
 
     GlobDictionaryAssert.assertThat(dict).payloads("one").containsExactly(1);
     GlobDictionaryAssert.assertThat(dict).payloads("two").containsExactly("two");
@@ -469,14 +468,13 @@ public class GlobDictionaryTest extends TestBase {
     GlobDictionary.PatternParser parser = new GlobDictionary.PatternParser(typeMap);
     return Arrays.stream(patterns)
         .map(String::trim)
-        .filter((line) -> !line.isEmpty() && !line.startsWith("#"))
-        .map(
-            (pattern) -> {
-              try {
-                return parser.parse(pattern);
-              } catch (ParseException e) {
-                throw new RuntimeException(e);
-              }
-            });
+        .filter(line -> !line.isEmpty() && !line.startsWith("#"))
+        .map(pattern -> {
+          try {
+            return parser.parse(pattern);
+          } catch (ParseException e) {
+            throw new RuntimeException(e);
+          }
+        });
   }
 }
