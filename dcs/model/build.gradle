@@ -1,6 +1,0 @@
-apply plugin: 'java-library'
-
-dependencies {
-  api project(":core")
-  api libs.jackson.databind
-}
