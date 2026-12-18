@@ -50,11 +50,11 @@ jobs:
       GRADLE_OPTIONS: ${{ inputs.gradle-options }}
 
     steps:
-      - uses: carrotsearch/infra-public/.github/actions/prepare-git-clone@master
+      - uses: carrotsearch/infra-public/.github/actions/prepare-git-clone@main
         with:
           token: ${{ secrets.GH_ACCESS_TOKEN }}
 
-      - uses: carrotsearch/infra-public/.github/actions/prepare-gradle-build@master
+      - uses: carrotsearch/infra-public/.github/actions/prepare-gradle-build@main
         with:
           jdk-version: ${{ inputs.jdk-version }}
 

@@ -51,7 +51,7 @@ jobs:
 
     steps:
       - name: Download release artifacts
-        uses: carrotsearch/infra-public/.github/actions/download-release-artifacts@master
+        uses: carrotsearch/infra-public/.github/actions/download-release-artifacts@main
         with:
           release: ${{ inputs.release }}
           dir: ${{ env.RELEASE_ARTIFACTS_DIR }}

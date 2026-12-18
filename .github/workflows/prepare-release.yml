@@ -68,11 +68,11 @@ jobs:
       PRODUCT_VERSION: ${{ steps.build-dist-zip.outputs.PRODUCT_VERSION }}
 
     steps:
-      - uses: carrotsearch/infra-public/.github/actions/prepare-git-clone@master
+      - uses: carrotsearch/infra-public/.github/actions/prepare-git-clone@main
         with:
           token: ${{ secrets.GH_ACCESS_TOKEN }}
 
-      - uses: carrotsearch/infra-public/.github/actions/prepare-gradle-build@master
+      - uses: carrotsearch/infra-public/.github/actions/prepare-gradle-build@main
         with:
           jdk-version: ${{ inputs.jdk-version }}
 
@@ -107,7 +107,7 @@ jobs:
       DIST_DIR: /tmp/artifacts
 
     steps:
-      - uses: carrotsearch/infra-public/.github/actions/prepare-git-clone@master
+      - uses: carrotsearch/infra-public/.github/actions/prepare-git-clone@main
         with:
           token: ${{ secrets.GH_ACCESS_TOKEN }}
 
@@ -123,7 +123,7 @@ jobs:
           name: build-properties
           path: ${{ env.DIST_DIR }}
 
-      - uses: carrotsearch/infra-public/.github/actions/create-and-tag-release@master
+      - uses: carrotsearch/infra-public/.github/actions/create-and-tag-release@main
         with:
           tag: ${{ inputs.tag }}
           name: ${{ inputs.name }}
