@@ -6,11 +6,11 @@ on:
 
   pull_request:
     branches:
-      - master
+      - main
 
   push:
     branches:
-      - master
+      - main
       - bugfix/4.4.x
 
 # The build only reads the repository.

@@ -46,7 +46,7 @@ RUN="bash $SKILL/scripts/run-workflow.sh"        # dispatch + resolve run id [+ 
 Parse `$ARGUMENTS`: `VERSION=X.Y.Z` (required), optional `--dry-run`. Run `$STATE $VERSION`
 once and keep its output; it also prints the derived values (`tag`, `next_dev_version`,
 `next_milestone`, `notes_file`, `previous_tag`). Shorthands used below: `TAG=release/X.Y.Z`,
-`BRANCH` = current branch (normally `master`), `NOTES` = the changelog file
+`BRANCH` = current branch (normally `main`), `NOTES` = the changelog file
 (`doc/src/content/vX.Y.x.html`).
 
 ## Phase 0: confirm the plan

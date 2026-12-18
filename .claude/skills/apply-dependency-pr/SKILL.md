@@ -54,7 +54,7 @@ back to the PR branch, and only then merged.
 7. **Verify:**
    ```
    gh pr view <num> --json state,mergedAt   # state == MERGED
-   git log --oneline -3                      # squashed commit on master
+   git log --oneline -3                      # squashed commit on main
    ```
 
 ## Notes
