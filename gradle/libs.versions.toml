@@ -7,10 +7,10 @@ node = "24.11.0"
 yarn = "1.22.19"
 carrotsearch-progresso = "2.0.1"
 carrotsearch-console = "1.5.0"
-jackson = "2.23.0"
+jackson = "2.23.1"
 jetty = "12.1.16"
 log4j = "2.26.1"
-lucene = "10.6.0"
+lucene = "10.6.1"
 # @keep This is the minimum required Java version.
 minJava = "21"
 # @keep This is the google-java-format version used by tidy/ check.
